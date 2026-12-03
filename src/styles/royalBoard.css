@@ -1,0 +1,511 @@
+/* ==========================================================================
+   The Royal Board — Dimensional 3×3 Chessboard Navigation (V2)
+   ========================================================================== */
+
+/* Floating Side Trigger with Subtle Dimensional Bevel */
+.royal-side-trigger {
+  position: fixed;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 0.68rem;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 32, 30, 0.94),
+    rgba(19, 20, 19, 0.96)
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(234, 230, 218, 0.16);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(234, 230, 218, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  color: var(--ivory);
+  transition: border-color var(--transition-base),
+    background var(--transition-base), box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+.royal-side-trigger:hover {
+  border-color: var(--sage-border);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.68),
+    0 0 22px rgba(166, 196, 154, 0.14),
+    inset 0 1px 0 rgba(166, 196, 154, 0.35);
+}
+
+.royal-side-trigger__queen {
+  font-family: var(--font-chess);
+  font-variant-emoji: text;
+  font-size: 1.48rem;
+  line-height: 1;
+  color: var(--ivory);
+  transition: color var(--transition-fast), transform var(--transition-fast),
+    filter var(--transition-fast);
+}
+
+.royal-side-trigger:hover .royal-side-trigger__queen {
+  color: var(--sage);
+  transform: translateY(-2px);
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+}
+
+.royal-side-trigger__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 5px);
+  gap: 2px;
+}
+
+.royal-side-trigger__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--muted-grey);
+}
+
+.royal-side-trigger__dot--light {
+  background: var(--ivory);
+  opacity: 0.82;
+}
+
+.royal-side-trigger__dot--center {
+  background: var(--sage);
+}
+
+.royal-side-trigger__label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ivory-muted);
+}
+
+@media (max-width: 768px) {
+  .royal-side-trigger {
+    top: auto;
+    bottom: 1.25rem;
+    right: 1.15rem;
+    transform: none;
+    flex-direction: row;
+    padding: 0.72rem 1rem;
+    border-radius: 999px;
+    border-color: var(--sage-border);
+  }
+
+  .royal-side-trigger__label {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* Fullscreen Overlay Backdrop */
+.royal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  background:
+    radial-gradient(
+      62% 56% at 50% 45%,
+      rgba(166, 196, 154, 0.08) 0%,
+      rgba(11, 12, 11, 0.88) 72%
+    );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  perspective: 1200px;
+}
+
+/* Framed Board Modal */
+.royal-dialog {
+  width: 100%;
+  max-width: 604px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  transform-style: preserve-3d;
+}
+
+.royal-dialog__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.royal-dialog__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 0.25rem;
+}
+
+.royal-dialog__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 500;
+  color: var(--ivory);
+  line-height: 1.1;
+}
+
+.royal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background: linear-gradient(180deg, #222522, #181a18);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(234, 230, 218, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.royal-close-btn:hover {
+  border-color: var(--sage);
+  color: var(--sage);
+  transform: translateY(-1px);
+}
+
+/* Dimensional Heirloom Board Frame with Algebraic Coordinates */
+.royal-board-frame {
+  position: relative;
+  padding: clamp(0.95rem, 2.3vw, 1.45rem);
+  background: linear-gradient(160deg, #1d1f1d 0%, #111211 65%, #0d0e0d 100%);
+  border: 1px solid rgba(234, 230, 218, 0.22);
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 46px 112px rgba(0, 0, 0, 0.78),
+    0 14px 34px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(166, 196, 154, 0.09),
+    inset 0 1px 0 rgba(234, 230, 218, 0.16),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.68);
+}
+
+.royal-board-frame::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(166, 196, 154, 0.2);
+  border-radius: calc(var(--radius-md) - 4px);
+  pointer-events: none;
+}
+
+.royal-board-inner {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  grid-template-rows: 1fr 22px;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.royal-ranks {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  height: 100%;
+  align-items: center;
+  justify-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted-grey);
+  user-select: none;
+}
+
+.royal-files {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted-grey);
+  user-select: none;
+}
+
+/* 3×3 Recessed Genuine Chessboard Grid */
+.royal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  aspect-ratio: 1 / 1;
+  border: 1.5px solid rgba(234, 230, 218, 0.28);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--charcoal-deep);
+  box-shadow:
+    inset 0 10px 24px rgba(0, 0, 0, 0.5),
+    0 2px 0 rgba(234, 230, 218, 0.08);
+}
+
+/* Individual Dimensional Chessboard Square */
+.royal-square {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: clamp(0.6rem, 1.8vw, 1rem);
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 240ms var(--ease-editorial),
+    box-shadow 260ms var(--ease-editorial),
+    transform 240ms var(--ease-editorial);
+}
+
+/* Subtle top specular bevel + bottom recessed edge per square */
+.royal-square--dark {
+  background: linear-gradient(165deg, #1b1d1b 0%, #161716 55%, #121312 100%);
+  color: var(--ivory);
+  box-shadow:
+    inset 0 1px 0 rgba(234, 230, 218, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.royal-square--light {
+  background: linear-gradient(165deg, #f0ece1 0%, #eae6da 55%, #e1dcd0 100%);
+  color: var(--charcoal);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(23, 24, 23, 0.14);
+}
+
+/* Center Sovereign Queen Square */
+.royal-square--center {
+  background: radial-gradient(
+    circle at 50% 42%,
+    #252a25 0%,
+    #191c19 62%,
+    #131513 100%
+  );
+  box-shadow:
+    inset 0 0 0 1.5px var(--sage-border),
+    inset 0 10px 26px rgba(166, 196, 154, 0.08);
+}
+
+.royal-square--center::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(166, 196, 154, 0.26);
+  pointer-events: none;
+}
+
+/* Distinct Active / Current Square Styling */
+.royal-square--active.royal-square--dark {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(166, 196, 154, 0.16) 0%,
+    #1a1e1a 68%,
+    #141614 100%
+  );
+  box-shadow:
+    inset 0 0 0 2px var(--sage),
+    inset 0 0 24px rgba(166, 196, 154, 0.14);
+}
+
+.royal-square--active.royal-square--light {
+  background: radial-gradient(
+    circle at 50% 45%,
+    #f6f4ec 0%,
+    #e2e8db 76%,
+    #d7e0cf 100%
+  );
+  box-shadow:
+    inset 0 0 0 2.5px #4e6b44,
+    inset 0 0 20px rgba(78, 107, 68, 0.14);
+}
+
+.royal-square--active::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 18%;
+  right: 18%;
+  height: 2.5px;
+  background: var(--sage);
+}
+
+.royal-square--active.royal-square--light::before {
+  background: #4e6b44;
+}
+
+/* Tactile Hover Depth */
+.royal-square--dark:hover {
+  background: linear-gradient(165deg, #252a25 0%, #1d211d 100%);
+  box-shadow:
+    inset 0 0 0 1.5px var(--sage),
+    inset 0 12px 24px rgba(166, 196, 154, 0.08);
+  z-index: 2;
+}
+
+.royal-square--light:hover {
+  background: linear-gradient(165deg, #f8f6ef 0%, #ede9dd 100%);
+  box-shadow:
+    inset 0 0 0 2px #58754e,
+    inset 0 -8px 20px rgba(23, 24, 23, 0.06);
+  z-index: 2;
+}
+
+.royal-square__coord {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  opacity: 0.56;
+  transition: opacity var(--transition-fast);
+}
+
+.royal-square:hover .royal-square__coord {
+  opacity: 0.92;
+}
+
+.royal-square__active-badge {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.royal-square--light .royal-square__active-badge {
+  color: #3f5c36;
+}
+
+.royal-square__active-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Chess Piece Lift Effect on Hover */
+.royal-square__glyph {
+  font-family: var(--font-chess);
+  font-variant-emoji: text;
+  font-size: clamp(2rem, 4.4vw, 2.95rem);
+  line-height: 1;
+  transition:
+    transform 280ms var(--ease-editorial),
+    filter 280ms var(--ease-editorial),
+    color 220ms ease;
+  will-change: transform;
+}
+
+.royal-square--center .royal-square__glyph {
+  font-size: clamp(2.35rem, 5vw, 3.35rem);
+  color: var(--ivory);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+.royal-square--dark:hover .royal-square__glyph {
+  transform: translateY(-7px) scale(1.1);
+  color: var(--sage);
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 12px rgba(166, 196, 154, 0.25));
+}
+
+.royal-square--light:hover .royal-square__glyph {
+  transform: translateY(-7px) scale(1.1);
+  filter: drop-shadow(0 10px 8px rgba(23, 24, 23, 0.3));
+}
+
+.royal-square__label {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  transition: transform 240ms var(--ease-editorial);
+}
+
+.royal-square:hover .royal-square__label {
+  transform: translateY(-1px);
+}
+
+.royal-square__sub {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.royal-square--center .royal-square__sub {
+  color: var(--sage);
+  opacity: 0.95;
+}
+
+.royal-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--muted-grey);
+}
+
+.royal-dialog__hint-key {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  color: var(--ivory-soft);
+}
+
+@media (max-width: 480px) {
+  .royal-square__sub,
+  .royal-square__active-text {
+    display: none;
+  }
+  .royal-board-inner {
+    grid-template-columns: 14px 1fr;
+    grid-template-rows: 1fr 18px;
+    gap: 0.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-square__glyph,
+  .royal-square__label,
+  .royal-square {
+    transition: none;
+  }
+  .royal-square--dark:hover .royal-square__glyph,
+  .royal-square--light:hover .royal-square__glyph {
+    transform: none;
+  }
+}
