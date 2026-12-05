@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
@@ -8,6 +8,7 @@ import {
   ROYAL_BOARD_SQUARES,
   type ActiveBoardSquare,
 } from '../data/navigationData';
+import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 
 interface RoyalBoardNavProps {
   isOpen: boolean;
@@ -17,12 +18,12 @@ interface RoyalBoardNavProps {
 
 const MINI_DOTS = [
   'dark',
-  'empty',
+  'light',
   'dark',
   'light',
   'center',
   'light',
-  'empty',
+  'dark',
   'light',
   'dark',
 ] as const;
@@ -30,14 +31,12 @@ const MINI_DOTS = [
 export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
   const navigate = useNavigate();
   const location = useLocation();
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  useModalFocusTrap(isOpen, dialogRef, onClose);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && isOpen) {
-        onClose();
-        return;
-      }
-
       const target = event.target as HTMLElement | null;
       const isTyping =
         target?.tagName === 'INPUT' ||
@@ -68,28 +67,39 @@ export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
   }, [isOpen]);
 
   const isSquareActive = (square: ActiveBoardSquare): boolean => {
+    if (square.hash) {
+      return (
+        location.pathname === square.path && location.hash === square.hash
+      );
+    }
     if (square.path === '/') {
       return location.pathname === '/';
     }
     if (square.path === '/projects') {
       return location.pathname.startsWith('/projects');
     }
+    if (square.path === '/about' && location.hash === '#personal-qualities') {
+      return false;
+    }
     return location.pathname === square.path;
   };
 
   const handleSelectSquare = (square: ActiveBoardSquare) => {
-    navigate(square.path);
+    const destination = square.hash
+      ? `${square.path}${square.hash}`
+      : square.path;
+    navigate(destination);
     onClose();
   };
 
   return (
     <>
-      {/* Signature Floating Side Trigger */}
+      {/* Signature Floating Side Trigger (Desktop Only — Mobile uses sticky header trigger) */}
       <motion.button
         type="button"
         className="royal-side-trigger"
         onClick={onOpen}
-        aria-label="Open The Royal Board navigation"
+        aria-label="Toggle Royal Board quick drawer"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         whileHover={{ x: -3 }}
@@ -107,9 +117,7 @@ export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
                   ? 'royal-side-trigger__dot--light'
                   : variant === 'center'
                     ? 'royal-side-trigger__dot--center'
-                    : variant === 'empty'
-                      ? 'royal-side-trigger__dot--empty'
-                      : ''
+                    : ''
               }`}
             />
           ))}
@@ -132,6 +140,8 @@ export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
             onClick={onClose}
           >
             <motion.div
+              ref={dialogRef}
+              tabIndex={-1}
               className="royal-dialog"
               initial={{ opacity: 0, scale: 0.93, y: 20, rotateX: 7 }}
               animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
@@ -142,7 +152,7 @@ export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
               <div className="royal-dialog__header">
                 <div>
                   <p className="royal-dialog__kicker">
-                    Portfolio Navigation · 3×3 Board
+                    Portfolio Navigation · Complete 3×3 Board
                   </p>
                   <h2 className="royal-dialog__title">The Royal Board</h2>
                 </div>
@@ -173,24 +183,6 @@ export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
                     aria-label="Portfolio pages"
                   >
                     {ROYAL_BOARD_SQUARES.map((square, index) => {
-                      if (square.isEmpty) {
-                        const emptyClasses = [
-                          'royal-square',
-                          'royal-square--empty',
-                          square.tone === 'dark'
-                            ? 'royal-square--dark'
-                            : 'royal-square--light',
-                        ].join(' ');
-
-                        return (
-                          <div
-                            key={square.id}
-                            className={emptyClasses}
-                            aria-hidden="true"
-                          />
-                        );
-                      }
-
                       const active = isSquareActive(square);
                       const classes = [
                         'royal-square',

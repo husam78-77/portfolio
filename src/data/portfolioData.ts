@@ -7,12 +7,19 @@ export const IDENTITY = {
   shortName: 'Husam Harpah',
   monogram: 'HH',
   title: 'Software Developer',
+  degree: 'Bachelor of Computer Science (Software Development) with Honours',
   university: 'Universiti Teknikal Malaysia Melaka (UTeM)',
   universityShort: 'UTeM',
   program: 'Software Development',
+  location: 'Melaka, Malaysia',
+  email: 'husamharpah@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/husam-harpah-6283a1379/',
+  linkedinHandle: 'linkedin.com/in/husam-harpah-6283a1379',
+  githubUrl: 'https://github.com/husam78-77',
+  githubHandle: 'github.com/husam78-77',
   headline: 'Think Strategically. Build Creatively.',
   heroIntro:
-    'Software Developer studying at Universiti Teknikal Malaysia Melaka (UTeM), specializing in full-stack web applications, backend APIs, relational databases, and system development engineered for clarity and reliability.',
+    'Software Development undergraduate at Universiti Teknikal Malaysia Melaka (UTeM), specializing in full-stack web applications, backend APIs, relational databases, and system development engineered for clarity and reliability.',
 };
 
 export const HOME_PILLARS = [
@@ -38,47 +45,50 @@ export const HOME_PILLARS = [
 
 export const ABOUT_CONTENT = {
   lead:
-    'I am Husam Abdulatef Ahmed Yousef Harpah, a Software Developer pursuing Software Development at Universiti Teknikal Malaysia Melaka (UTeM).',
+    'I am Husam Abdulatef Ahmed Yousef Harpah, a Software Development undergraduate at Universiti Teknikal Malaysia Melaka (UTeM) focused on backend engineering, web applications, and database-driven software.',
   paragraphs: [
-    'I approach software engineering with structured foresight—analyzing requirements, data flow, and system constraints carefully before committing to an implementation so every application remains clean and dependable as it scales.',
-    'Across my academic and independent projects, I work across the full development lifecycle: designing relational schemas in PostgreSQL and MySQL, building Express REST APIs, developing responsive React interfaces and interactive browser terminals (xterm.js), implementing C++ management systems, and architecting turn-based game systems in Godot.',
-    'Whether collaborating on a group reporting platform or building an individual final-year research system, I prioritize maintainable architecture, thoughtful user interaction, and reliable engineering execution.',
+    'I approach software engineering with structured foresight—analyzing requirements, data flow, and system constraints carefully before committing to an implementation so every application remains clean and dependable as it evolves.',
+    'Across my academic and personal projects, I work across the full development lifecycle: designing relational schemas in PostgreSQL and MySQL, building Node.js and Express.js REST APIs, developing React interfaces and interactive browser terminals (xterm.js), implementing C++ management systems, and exploring personal game development with Godot and GDScript.',
+    'Whether contributing the Activity Log Module within a collaborative group platform or delivering an individual final-year system and published research paper, I prioritize maintainable architecture, clear user experience, and dependable engineering execution.',
   ],
   interests: [
     {
-      title: 'Full-Stack Web Engineering',
+      title: 'Backend & API Engineering',
       detail:
-        'Connecting clean React and TypeScript interfaces with well-structured Node.js/Express backends and relational databases.',
+        'Structuring Node.js and Express.js services, REST endpoints, authentication, and server-side business logic for clarity and reliability.',
     },
     {
-      title: 'Log & System Investigation Tools',
+      title: 'Relational Databases & Data Integrity',
       detail:
-        'Designing interactive terminal environments and gamified training workflows that strengthen practical diagnostic reasoning.',
+        'Designing normalized PostgreSQL and MySQL schemas, parameterized SQL queries, audit logging, and reporting workflows.',
     },
     {
-      title: 'Database & Backend Architecture',
+      title: 'Full-Stack Web & Interactive Tools',
       detail:
-        'Structuring normalized relational schemas in PostgreSQL and MySQL alongside clean server-side validation and C++ logic.',
+        'Connecting responsive React and TypeScript interfaces with browser-based investigation tools such as xterm.js.',
     },
     {
-      title: 'Interactive Game Systems',
+      title: 'Personal Game Development',
       detail:
-        'Translating complex rulesets, modular turn states, and card mechanics into playable systems in the Godot Engine.',
+        'Exploring turn-based strategy concepts and modular game rulesets using Godot and GDScript in ongoing personal projects.',
     },
   ],
   aspirations: [
-    'Contributing to production engineering teams through software engineering internships and graduate developer roles.',
-    'Growing as a versatile full-stack and backend developer capable of owning APIs, database schemas, and user interfaces with equal care.',
-    'Building software products where technical rigor and clean, memorable user experience reinforce one another.',
+    'Contributing to production engineering teams through software engineering internships and graduate backend or full-stack developer roles.',
+    'Deepening backend engineering depth across APIs, relational databases, testing, and maintainable system design.',
+    'Building practical software products where engineering rigor and clear user experience reinforce one another.',
   ],
 };
 
 export const ACADEMIC_BACKGROUND = {
   institution: 'Universiti Teknikal Malaysia Melaka (UTeM)',
+  degree: 'Bachelor of Computer Science (Software Development) with Honours',
   program: 'Software Development',
+  period: '2023 – 2027 (Expected)',
+  cgpa: '3.49',
   location: 'Melaka, Malaysia',
   summary:
-    'Formal academic training in software engineering, full-stack web development, relational database systems, object-oriented programming, and applied system design—culminating in my final-year project and accepted research publication for KINETIC BREACH.',
+    'Undergraduate training in software engineering, full-stack web development, relational database systems, object-oriented programming, and applied system design—recognized with the Academic Award for three consecutive years and culminating in my KINETIC BREACH final-year project and published IJRISS research paper.',
   coursework: [
     'Software Engineering & System Design',
     'Web Application Development',
@@ -87,7 +97,41 @@ export const ACADEMIC_BACKGROUND = {
     'Data Structures & Problem Solving',
     'Final-Year Project & Technical Research',
   ],
+  highSchool: {
+    title: 'High School',
+    period: '2020 – 2022',
+    gpa: '99.53%',
+    summary:
+      'Completed high school education with a final GPA of 99.53%, building the quantitative and analytical discipline carried forward into undergraduate software engineering studies.',
+  },
 };
+
+export const PERSONAL_QUALITIES = [
+  {
+    number: '01',
+    title: 'Analytical Problem-Solving',
+    detail:
+      'Breaks unfamiliar bugs, log trails, and multi-module requirements into structured, testable steps before committing to an implementation.',
+  },
+  {
+    number: '02',
+    title: 'Consistency & Academic Discipline',
+    detail:
+      'Demonstrated sustained academic focus across university and high school—earning the UTeM Academic Award for three consecutive years (CGPA 3.49) and a 99.53% High School GPA.',
+  },
+  {
+    number: '03',
+    title: 'Collaborative Teamwork',
+    detail:
+      'Works reliably inside shared team codebases, owning dedicated modules such as the Activity Log Module in the iPetro Workshop II group project while aligning with team APIs and test suites.',
+  },
+  {
+    number: '04',
+    title: 'Self-Directed Learning & Ownership',
+    detail:
+      'Takes full end-to-end ownership of complex individual systems (KINETIC BREACH FYP, C++ Hotel Booking System) and validates core fundamentals through credentials such as Oracle Certified Foundations Associate, Database.',
+  },
+];
 
 export const DEVELOPMENT_PHILOSOPHY = [
   {
@@ -127,71 +171,50 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'languages',
     title: 'Programming Languages',
-    note: 'Core languages applied across full-stack web apps, C++ desktop systems, relational SQL, and game scripts.',
-    items: ['TypeScript', 'JavaScript', 'C++', 'SQL', 'GDScript', 'HTML5', 'CSS3'],
+    note: 'Core languages applied across full-stack web apps, C++ desktop systems, relational SQL, and personal game scripts.',
+    items: ['JavaScript', 'TypeScript', 'C++', 'SQL', 'HTML', 'CSS'],
   },
   {
     id: 'frontend',
     title: 'Frontend Development',
     note: 'Building responsive, accessible, and interactive browser interfaces.',
-    items: [
-      'React',
-      'Vite',
-      'React Router',
-      'Framer Motion',
-      'xterm.js',
-      'Three.js',
-      'Responsive CSS',
-    ],
+    items: ['React.js', 'Vite', 'React Router', 'xterm.js', 'HTML', 'CSS'],
   },
   {
     id: 'backend',
     title: 'Backend Development',
-    note: 'Server-side logic, RESTful routing, and structured application APIs.',
+    note: 'Server-side logic, RESTful routing, authentication, and structured application APIs.',
     items: [
       'Node.js',
       'Express.js',
-      'RESTful API Design',
+      'RESTful APIs',
+      'JWT Authentication',
       'Server-Side Validation',
-      'Session & State Management',
     ],
   },
   {
     id: 'databases',
     title: 'Databases',
-    note: 'Relational modeling, schema normalization, and structured querying.',
+    note: 'Relational modeling, schema normalization, SQL migrations, and structured querying.',
     items: [
-      'PostgreSQL',
       'MySQL',
-      'Relational Schema Design',
-      'Entity-Relationship Modeling',
-      'SQL Querying & Optimization',
+      'PostgreSQL',
+      'Relational Schema Design (3NF)',
+      'SQL Queries & Prepared Statements',
+      'Flyway Migrations',
     ],
   },
   {
     id: 'tools',
-    title: 'Tools & Technologies',
-    note: 'Daily development workflow, version control, and specialized engines.',
-    items: [
-      'Git & GitHub',
-      'Visual Studio Code',
-      'Godot Engine',
-      'npm & Node Tooling',
-      'Command-Line / Terminal',
-    ],
+    title: 'Tools & Testing',
+    note: 'Version control, local build tooling, browser terminal integration, and automated testing.',
+    items: ['Git', 'GitHub', 'Vite', 'xterm.js', 'Visual Studio Code', 'Vitest'],
   },
   {
-    id: 'engineering',
-    title: 'Software Engineering',
-    note: 'Foundational practices guiding reliability, collaboration, and clarity.',
-    items: [
-      'Object-Oriented Programming',
-      'System Architecture',
-      'Requirements Analysis',
-      'Log Analysis & Debugging',
-      'Team Collaboration',
-      'Technical Documentation',
-    ],
+    id: 'other',
+    title: 'Personal Game Development',
+    note: 'Ongoing personal game design exploration and ruleset prototyping.',
+    items: ['Godot', 'GDScript', 'Turn-Based Strategy Prototyping'],
   },
 ];
 
@@ -210,91 +233,146 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     id: 'fyp-kinetic-breach',
     role: 'Final-Year Project Developer — KINETIC BREACH',
     organization: 'Universiti Teknikal Malaysia Melaka (UTeM)',
-    period: 'Final-Year Project',
+    period: '2025 – 2026 · Final-Year Project',
     summary:
-      'Architected and developed a full-stack gamified training system for log and system investigation skills using React, Node.js, Express, PostgreSQL, and xterm.js.',
+      'Designed and built a browser-based gamified training platform for log and system investigation skills using React.js, Node.js, Express.js, PostgreSQL, and xterm.js.',
     points: [
-      'Designed end-to-end communication connecting a browser-embedded xterm.js terminal with Express API endpoints.',
-      'Modeled PostgreSQL schemas to persist investigation scenarios, session state, and learner progress.',
-      'Authored technical documentation and an accepted research publication based on the system architecture.',
+      'Built a layered full-stack architecture pairing a simulated Linux workstation (xterm.js) with Express REST controllers, core investigation engines, and a 21-table PostgreSQL database.',
+      'Implemented rule-based evidence discovery, deterministic mechanical scoring, adaptive AI guidance, and a 55-test automated verification suite (unit, integration, API E2E, security, and local load benchmarks).',
+      'Published the associated research paper in the International Journal of Research and Innovation in Social Science (IJRISS), Volume 10, Issue 9 (September 2026).',
     ],
-    stack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'xterm.js'],
+    stack: ['React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'xterm.js'],
   },
   {
     id: 'group-inspection-report',
-    role: 'Backend & Full-Stack Developer — Inspection Report System',
-    organization: 'Group Software Development Project · UTeM',
-    period: 'Team Engineering Project',
+    role: 'Developer (Activity Log Module) — Inspection Report System',
+    organization: 'BITU 3923 Workshop II · Group 34 (iPetro Case Study 2) · UTeM',
+    period: '2025 · Collaborative Team Project',
     summary:
-      'Collaborated within a university software engineering team to deliver a structured web reporting platform built with Node.js, Express, and MySQL.',
+      'Collaborated within Group 34 to deliver the Digital Automation for Pressure Vessel Inspections Reporting web platform using Node.js, Express.js, and MySQL in collaboration with Ipetro Services Sdn Bhd.',
     points: [
-      'Built Express REST routes and relational MySQL queries to standardize inspection record creation and retrieval.',
-      'Coordinated API contracts, schema structure, and integration testing across team modules.',
+      'Owned and implemented the Activity Log Module to record tamper-resistant audit trails across logins, record changes, and automated report generation with Low, Medium, and High priority classifications.',
+      'Built multi-criteria log filtering (date, module, priority, search), pagination, and archive export while keeping background logging lightweight during inspector workflows.',
+      'Participated in the Workshop II Innovation Competition jointly hosted by Ipetro Services Sdn Bhd and FTMK, UTeM.',
     ],
-    stack: ['Node.js', 'Express', 'MySQL', 'REST APIs'],
+    stack: ['Node.js', 'Express.js', 'MySQL', 'HTML / CSS / JavaScript', 'Flyway'],
   },
   {
-    id: 'independent-game-systems',
-    role: 'Systems & Game Developer — Crown & Tribute / Hotel Booking System',
-    organization: 'Academic & Independent Development',
-    period: 'Applied Software Builds',
+    id: 'hotel-booking-and-personal',
+    role: 'Solo Developer — Hotel Booking Management System & Personal Game Exploration',
+    organization: 'BITU 2913 Workshop 1 (UTeM) & Ongoing Personal Development',
+    period: '2024 – Present · Academic & Personal Builds',
     summary:
-      'Engineered modular software architectures across both an original Godot hybrid strategy game and an object-oriented C++ and MySQL hospitality management system.',
+      'Engineered an individual C++ and MySQL hospitality management system for Workshop 1, alongside ongoing personal game concept exploration for Crown & Tribute.',
     points: [
-      'Implemented board state transitions, turn sequencing, and card interaction rules in Godot for Crown & Tribute.',
-      'Developed C++ application modules backed by normalized MySQL tables for hotel room inventory and booking workflows.',
+      'Designed a 3NF six-table MySQL database and implemented all six C++ CRUDS modules (Customer, Staff, Room, Booking, Payment, Report) using MySQL Connector/C++ prepared statements.',
+      'Built role-based console workflows (Customer, Receptionist, Administrator), automated date-driven booking status updates, and formatted booking/financial reports.',
+      'Currently developing Crown & Tribute as an ongoing personal chess-inspired strategy card game concept exploring Godot and GDScript.',
     ],
-    stack: ['Godot', 'GDScript', 'C++', 'MySQL'],
+    stack: ['C++', 'MySQL', 'SQL (3NF)', 'Godot (Ongoing)', 'GDScript'],
   },
 ];
 
+export interface CertificateRecord {
+  id: string;
+  badge: string;
+  title: string;
+  issuer: string;
+  dateOrEvent: string;
+  metaLabel: string;
+  metaValue: string;
+  summary: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
 export const ACHIEVEMENTS_CONTENT = {
   award: {
-    tag: 'Academic Award',
+    tag: 'Academic Award · 3× Consecutive',
     institutionShort: 'UTeM · Melaka',
-    title: 'Academic Award Presentation',
+    title: 'Academic Award — Three Consecutive Years',
     description:
-      'Recognized at Universiti Teknikal Malaysia Melaka (UTeM) during an official academic award presentation, reflecting consistent dedication to software development studies and technical excellence.',
+      'Recognized with the Academic Award for three consecutive years in recognition of academic excellence and consistent performance at Universiti Teknikal Malaysia Melaka (UTeM).',
     highlights: [
+      'Awarded three years in a row for consistent academic excellence across Software Development studies at UTeM.',
       'Presented in person by an academic representative of Universiti Teknikal Malaysia Melaka (UTeM).',
-      'Reflects sustained commitment to software engineering rigor, project delivery, and academic performance.',
     ],
   },
   publication: {
     title:
-      'KINETIC BREACH: A Gamified Training System for Log and System Investigation Skills',
+      'Lowering The Infrastructure Barrier To Hands-On Cybersecurity Education: Design And Feasibility Of Kinetic Breach, A Browser-Based Gamified Investigation Simulator',
     author: 'Husam Abdulatef Ahmed Yousef Harpah',
     affiliation: 'Universiti Teknikal Malaysia Melaka (UTeM)',
-    status: 'Accepted Research Publication',
-    focusArea: 'Gamified Log & System Investigation Training',
-    systemStack: 'React · Node.js · Express · PostgreSQL · xterm.js',
+    status: 'Published Research Paper',
+    journal:
+      'International Journal of Research and Innovation in Social Science (IJRISS)',
+    journalShort: 'IJRISS Online Journal',
+    issn: '2454-6186',
+    volumeIssue: 'Volume 10, Issue 9',
+    pages: 'Pages 3784–3796',
+    date: 'September 2026',
+    doi: '10.47772/IJRISS.2026.100900253',
+    paperUrl: 'https://doi.org/10.47772/IJRISS.2026.100900253',
+    certificateSrc: '/images/certificates/ijriss-research-publication.png',
+    certificateAlt:
+      'IJRISS Publication Certificate awarded to Husam Abdulatef Ahmed Yousef Harpah for Lowering The Infrastructure Barrier To Hands-On Cybersecurity Education: Design And Feasibility Of Kinetic Breach, A Browser-Based Gamified Investigation Simulator',
     abstractNote:
-      'Accepted research publication stemming from my final-year software engineering project, investigating how gamified scenario design paired with an interactive browser terminal strengthens practical log analysis and system investigation skills.',
+      'Published in the International Journal of Research and Innovation in Social Science (IJRISS), presenting the design and feasibility of KINETIC BREACH—a browser-based gamified investigation simulator built to lower infrastructure barriers in hands-on cybersecurity education.',
   },
+  certifications: [
+    {
+      id: 'oracle-foundations-database',
+      badge: 'Professional Certification',
+      title: 'Oracle Certified Foundations Associate, Database',
+      issuer: 'Oracle Corporation · Oracle University',
+      dateOrEvent: 'March 24, 2026',
+      metaLabel: 'Credential ID',
+      metaValue: '326613196ODB12COJA',
+      summary:
+        'Certificate of Recognition certifying foundational database certification awarded by Oracle Corporation.',
+      imageSrc: '/images/certificates/oracle-foundations-database.png',
+      imageAlt:
+        'Oracle Certified Foundations Associate, Database Certificate of Recognition awarded to Husam Abdulatef Ahmed Yousef Harpah on March 24, 2026',
+    },
+    {
+      id: 'ipetro-workshop-innovation',
+      badge: 'Industry Collaboration',
+      title: 'Digital Automation for Pressure Vessel Inspections Reporting',
+      issuer: 'Ipetro Services Sdn Bhd & FTMK, UTeM',
+      dateOrEvent: 'Workshop II Innovation Competition',
+      metaLabel: 'Recognition',
+      metaValue: 'Certificate of Participation · Innovation & Design',
+      summary:
+        'Conferred through a collaborative initiative between Ipetro Services Sdn Bhd and the Faculty of Information and Communication Technology (FTMK), Universiti Teknikal Malaysia Melaka (UTeM).',
+      imageSrc: '/images/certificates/ipetro-workshop-innovation.png',
+      imageAlt:
+        'iPetro and FTMK UTeM Certificate of Participation awarded to Husam Abdulatef Ahmed Yousef Harpah for Digital Automation for Pressure Vessel Inspections Reporting in the Workshop II Innovation Competition',
+    },
+  ] as CertificateRecord[],
   projectMilestones: [
     {
       title: 'KINETIC BREACH — Full-Stack Investigation Platform',
       detail:
-        'Delivered a complete final-year project combining React, Node.js, Express, PostgreSQL, and xterm.js into an interactive investigation training workspace.',
+        'Delivered a complete final-year project combining React.js, Node.js, Express.js, PostgreSQL, and xterm.js into a simulated investigation workstation—published in IJRISS (September 2026).',
       tag: 'Final-Year Project',
     },
     {
-      title: 'Crown & Tribute — Hybrid Strategy Game Architecture',
+      title: 'Inspection Report System — Activity Log Module',
       detail:
-        'Designed and implemented a Godot game combining board strategy rules with modular card-based tactical mechanics.',
-      tag: 'Game Development',
-    },
-    {
-      title: 'Inspection Report System — Collaborative Web Platform',
-      detail:
-        'Built and integrated a team-developed Node.js, Express, and MySQL inspection documentation system.',
+        'Contributed the Activity Log Module to Group 34’s Node.js, Express.js, and MySQL API 510 reporting platform for the iPetro Workshop II Innovation Competition.',
       tag: 'Team Delivery',
     },
     {
-      title: 'Hotel Booking & Management System — C++ & MySQL',
+      title: 'Hotel Booking Management System — C++ & MySQL',
       detail:
-        'Engineered a relational database-backed hospitality management system using object-oriented C++ and SQL.',
+        'Engineered an individual 3NF MySQL-backed hospitality system in C++ featuring six CRUDS modules, role-based access, and console financial reporting.',
       tag: 'Systems Engineering',
+    },
+    {
+      title: 'Crown & Tribute — Ongoing Strategy Game Concept',
+      detail:
+        'Ongoing personal project exploring a chess-inspired strategy card game concept with planned Godot and GDScript implementation.',
+      tag: 'Ongoing Personal Project',
     },
   ],
 };
@@ -307,31 +385,27 @@ export interface ContactChannel {
   note: string;
 }
 
-/**
- * Update href & value with your direct email, LinkedIn, and GitHub URLs
- * when ready to publish live links.
- */
 export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'email',
     label: 'Direct Email',
-    value: 'Available via direct inquiry form',
-    href: '#inquiry-form',
+    value: 'husamharpah@gmail.com',
+    href: 'mailto:husamharpah@gmail.com',
     note: 'Preferred for internship inquiries, software roles, and academic correspondence.',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    value: 'Husam Abdulatef Ahmed Yousef Harpah',
-    href: 'https://www.linkedin.com',
+    value: 'Husam Harpah · LinkedIn Profile',
+    href: 'https://www.linkedin.com/in/husam-harpah-6283a1379/',
     note: 'Connect for professional networking, software engineering opportunities, and career updates.',
   },
   {
     id: 'github',
     label: 'GitHub',
-    value: 'Software Repositories & Code',
-    href: 'https://github.com',
-    note: 'Explore source code, technical experiments, and ongoing software development projects.',
+    value: 'github.com/husam78-77',
+    href: 'https://github.com/husam78-77',
+    note: 'Explore source code, technical repositories, and ongoing software development projects.',
   },
   {
     id: 'location',

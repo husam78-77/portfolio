@@ -103,6 +103,9 @@ export function HomePage() {
                   <span>Explore Projects</span>
                   <ArrowRight size={16} strokeWidth={1.75} />
                 </Link>
+                <Link to="/cv" className="btn btn--secondary">
+                  <span>View CV</span>
+                </Link>
                 <Link to="/contact" className="btn btn--secondary">
                   <span>Contact Me</span>
                 </Link>
@@ -169,22 +172,22 @@ export function HomePage() {
                       <span />
                       <span />
                     </span>
-                    <span>xterm.js · investigation-session</span>
+                    <span>xterm.js · ssh-bruteforce-scenario</span>
                   </div>
                   <div className="terminal-preview__lines">
                     <div>
                       <span className="terminal-preview__prompt">$</span>{' '}
-                      inspect --source /var/log/auth.log --filter anomalies
+                      cat /var/log/auth.log
                     </div>
                     <div className="terminal-preview__muted">
-                      [session] PostgreSQL scenario state synchronized
+                      [evidence] Repeated Failed SSH Logins discovered (+20 pts)
                     </div>
                     <div className="terminal-preview__muted">
-                      [api] Express investigation handler active
+                      [aria] Adaptive guidance &amp; mechanical scoring active
                     </div>
                     <div>
                       <span className="terminal-preview__prompt">&gt;</span>{' '}
-                      Gamified log &amp; system investigation workspace ready
+                      Interactive desktop mini demo available on Projects page
                     </div>
                   </div>
                 </div>
@@ -195,13 +198,15 @@ export function HomePage() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '0.5rem',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.68rem',
                     color: 'var(--muted-grey)',
                   }}
                 >
                   <span>{flagship.context}</span>
-                  <span>Accepted Research Publication</span>
+                  <span>Published in IJRISS (Sept 2026)</span>
                 </div>
               </div>
 
@@ -250,14 +255,21 @@ export function HomePage() {
                   }}
                 >
                   <Link
-                    to={`/projects/${flagship.slug}`}
+                    to="/projects#kinetic-breach-live-demo"
                     className="btn btn--primary"
                   >
-                    <span>Inspect Case Study</span>
+                    <span>Try Interactive Showcase</span>
                     <ArrowUpRight size={15} />
                   </Link>
+                  <Link
+                    to={`/projects/${flagship.slug}`}
+                    className="btn btn--secondary"
+                  >
+                    <span>Case Study</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
                   <Link to="/achievements" className="btn btn--ghost">
-                    <span>Research Publication</span>
+                    <span>Published Paper</span>
                     <ArrowUpRight size={14} />
                   </Link>
                 </div>

@@ -26,22 +26,32 @@ export function ContactPage() {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setFormError('Please enter your name, email address, and message.');
+      return;
+    }
+    setFormError(null);
     setSubmitted(true);
     setCopied(false);
   };
 
+  const formattedBody = `From: ${name.trim()} (${email.trim()})\nSubject: ${
+    subject.trim() || 'Portfolio Inquiry'
+  }\n\n${message.trim()}`;
+
+  const mailtoDraftHref = `mailto:${IDENTITY.email}?subject=${encodeURIComponent(
+    subject.trim() || `Portfolio Inquiry from ${name.trim()}`
+  )}&body=${encodeURIComponent(formattedBody)}`;
+
   const handleCopyMessage = async () => {
-    const formatted = `From: ${name} (${email})\nSubject: ${
-      subject || 'Portfolio Inquiry'
-    }\n\n${message}`;
     try {
-      await navigator.clipboard.writeText(formatted);
+      await navigator.clipboard.writeText(formattedBody);
       setCopied(true);
     } catch {
       setCopied(false);
@@ -53,6 +63,7 @@ export function ContactPage() {
     setEmail('');
     setSubject('');
     setMessage('');
+    setFormError(null);
     setSubmitted(false);
     setCopied(false);
   };
@@ -85,7 +96,7 @@ export function ContactPage() {
                     {IDENTITY.fullName}
                   </h2>
                   <p className="body-copy">
-                    {IDENTITY.title} · {IDENTITY.program}
+                    {IDENTITY.degree}
                     <br />
                     {IDENTITY.university}
                   </p>
@@ -194,17 +205,22 @@ export function ContactPage() {
               </div>
             </Reveal>
 
-            {/* Right Column: Interactive Message Form */}
+            {/* Right Column: Interactive Draft Message Form (Client-Side Demo) */}
             <Reveal delay={0.1}>
               <div id="inquiry-form" className="editorial-card">
                 <div style={{ marginBottom: '1.35rem' }}>
-                  <span className="eyebrow">Direct Message</span>
+                  <span className="eyebrow">Interactive Draft · Demo</span>
                   <h2
                     className="serif-heading"
                     style={{ fontSize: '1.65rem', marginTop: '0.45rem' }}
                   >
-                    Send an Inquiry
+                    Compose an Inquiry
                   </h2>
+                  <p className="muted-note" style={{ marginTop: '0.45rem', fontSize: '0.84rem' }}>
+                    Client-side draft helper—validates and formats your message locally
+                    (does not send automatically). Use the direct email link to reach me
+                    directly.
+                  </p>
                 </div>
 
                 {submitted ? (
@@ -234,24 +250,29 @@ export function ContactPage() {
                           textTransform: 'uppercase',
                         }}
                       >
-                        Message Ready
+                        Draft Formatted (Not Sent)
                       </span>
                     </div>
                     <h3 className="serif-heading" style={{ fontSize: '1.45rem' }}>
-                      Thank you, {name}.
+                      Draft ready, {name.trim()}.
                     </h3>
                     <p className="body-copy">
-                      Your inquiry regarding{' '}
+                      This form is a local demo and has not transmitted an email. Copy
+                      the formatted inquiry below or open it in your mail client to
+                      send directly to{' '}
                       <strong style={{ color: 'var(--ivory)' }}>
-                        {subject || 'a software development opportunity'}
-                      </strong>{' '}
-                      has been formatted and validated. You can copy the
-                      formatted message below or start a new draft.
+                        {IDENTITY.email}
+                      </strong>
+                      .
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+                      <a href={mailtoDraftHref} className="btn btn--primary">
+                        <Mail size={15} />
+                        <span>Open in Email App</span>
+                      </a>
                       <button
                         type="button"
-                        className="btn btn--primary"
+                        className="btn btn--secondary"
                         onClick={handleCopyMessage}
                       >
                         <Copy size={15} />
@@ -259,7 +280,7 @@ export function ContactPage() {
                       </button>
                       <button
                         type="button"
-                        className="btn btn--secondary"
+                        className="btn btn--ghost"
                         onClick={handleReset}
                       >
                         Compose Another
@@ -268,6 +289,23 @@ export function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit}>
+                    {formError && (
+                      <p
+                        role="alert"
+                        style={{
+                          marginBottom: '1rem',
+                          padding: '0.65rem 0.85rem',
+                          borderRadius: 'var(--radius-xs)',
+                          border: '1px solid rgba(248, 113, 113, 0.45)',
+                          background: 'rgba(127, 29, 29, 0.25)',
+                          color: '#fecaca',
+                          fontSize: '0.84rem',
+                        }}
+                      >
+                        {formError}
+                      </p>
+                    )}
+
                     <div className="form-field">
                       <label htmlFor="contact-name" className="form-label">
                         Your Name
@@ -306,7 +344,7 @@ export function ContactPage() {
                         id="contact-subject"
                         type="text"
                         className="form-input"
-                        placeholder="Internship opportunity, developer role, or collaboration"
+                        placeholder="Internship, developer role, or inquiry"
                         value={subject}
                         onChange={(e) => setSubject(e.target.value)}
                       />
@@ -327,7 +365,7 @@ export function ContactPage() {
                     </div>
 
                     <button type="submit" className="btn btn--primary">
-                      <span>Prepare Message</span>
+                      <span>Prepare Draft</span>
                       <Send size={15} strokeWidth={1.75} />
                     </button>
                   </form>

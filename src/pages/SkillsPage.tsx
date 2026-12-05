@@ -1,4 +1,4 @@
-import { Code2, Cpu, Database, Layout, Server, Wrench } from 'lucide-react';
+import { Code2, Cpu, Database, Gamepad2, Layout, Server, Wrench } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 import { PageTransition } from '../components/PageTransition';
 import { PageHeader } from '../components/PageHeader';
@@ -10,6 +10,7 @@ const CATEGORY_ICONS: Record<string, typeof Code2> = {
   backend: Server,
   databases: Database,
   tools: Wrench,
+  other: Gamepad2,
   engineering: Cpu,
 };
 

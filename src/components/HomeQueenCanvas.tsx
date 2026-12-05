@@ -216,12 +216,20 @@ export default function HomeQueenCanvas({ onLoadError }: HomeQueenCanvasProps) {
     let rafId = 0;
     let lastTime = performance.now();
     let elapsed = 0;
+    const reducedMotionMedia = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+    let prefersReducedMotion = reducedMotionMedia.matches;
 
     const renderFrame = () => {
       renderer.render(scene, camera);
     };
 
     const startLoop = () => {
+      if (prefersReducedMotion) {
+        renderFrame();
+        return;
+      }
       if (!rafId && isVisible && !disposed) {
         lastTime = performance.now();
         rafId = window.requestAnimationFrame(animate);
@@ -236,7 +244,7 @@ export default function HomeQueenCanvas({ onLoadError }: HomeQueenCanvasProps) {
     };
 
     function animate(now: number) {
-      if (disposed || !isVisible) {
+      if (disposed || !isVisible || prefersReducedMotion) {
         rafId = 0;
         return;
       }
@@ -338,6 +346,17 @@ export default function HomeQueenCanvas({ onLoadError }: HomeQueenCanvasProps) {
       else stopLoop();
     };
 
+    const handleReducedMotionChange = (event: MediaQueryListEvent) => {
+      prefersReducedMotion = event.matches;
+      if (prefersReducedMotion) {
+        stopLoop();
+        renderFrame();
+      } else {
+        startLoop();
+      }
+    };
+    reducedMotionMedia.addEventListener('change', handleReducedMotionChange);
+
     let resizeRaf = 0;
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
@@ -379,6 +398,7 @@ export default function HomeQueenCanvas({ onLoadError }: HomeQueenCanvasProps) {
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
+      reducedMotionMedia.removeEventListener('change', handleReducedMotionChange);
 
       scene.traverse((obj) => {
         if (obj instanceof THREE.Mesh) {

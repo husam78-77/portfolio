@@ -95,19 +95,14 @@
 
 @media (max-width: 768px) {
   .royal-side-trigger {
-    top: auto;
-    bottom: 1.25rem;
-    right: 1.15rem;
-    transform: none;
-    flex-direction: row;
-    padding: 0.72rem 1rem;
-    border-radius: 999px;
-    border-color: var(--sage-border);
+    display: none;
   }
+}
 
-  .royal-side-trigger__label {
-    writing-mode: horizontal-tb;
-    letter-spacing: 0.14em;
+@media print {
+  .royal-side-trigger,
+  .royal-overlay {
+    display: none !important;
   }
 }
 

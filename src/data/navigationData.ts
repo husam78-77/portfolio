@@ -1,9 +1,9 @@
 export interface ActiveBoardSquare {
   id: string;
-  isEmpty?: false;
   label: string;
   sublabel: string;
   path: string;
+  hash?: string;
   glyph: string;
   pieceName: string;
   coordinate: string;
@@ -11,20 +11,14 @@ export interface ActiveBoardSquare {
   isCenter?: boolean;
 }
 
-export interface EmptyBoardSquare {
-  id: string;
-  isEmpty: true;
-  tone: 'dark' | 'light';
-}
-
-export type BoardSquare = ActiveBoardSquare | EmptyBoardSquare;
-
 /**
- * The Royal Board — 3×3 Chessboard Navigation (Royal Purple Edition)
- * Preserves original positions of all remaining 7 pages.
- * Former Education (e5) and Qualities (d3) squares remain intentionally empty.
+ * The Royal Board — Complete 3×3 Chessboard Navigation (9 Purposeful Squares)
+ * Every square maps to a real destination with zero unexplained empty spaces:
+ *   d5 About       | e5 CV          | f5 Projects
+ *   d4 Skills      | e4 Home (Queen)| f4 Experience
+ *   d3 Qualities   | e3 Achievements| f3 Contact
  */
-export const ROYAL_BOARD_SQUARES: BoardSquare[] = [
+export const ROYAL_BOARD_SQUARES: ActiveBoardSquare[] = [
   {
     id: 'about',
     label: 'About',
@@ -36,8 +30,13 @@ export const ROYAL_BOARD_SQUARES: BoardSquare[] = [
     tone: 'dark',
   },
   {
-    id: 'empty-e5',
-    isEmpty: true,
+    id: 'cv',
+    label: 'CV',
+    sublabel: 'Resume · PDF',
+    path: '/cv',
+    glyph: '♘\uFE0E',
+    pieceName: 'Knight',
+    coordinate: 'e5',
     tone: 'light',
   },
   {
@@ -82,8 +81,14 @@ export const ROYAL_BOARD_SQUARES: BoardSquare[] = [
     tone: 'light',
   },
   {
-    id: 'empty-d3',
-    isEmpty: true,
+    id: 'qualities',
+    label: 'Qualities',
+    sublabel: 'Strengths',
+    path: '/about',
+    hash: '#personal-qualities',
+    glyph: '♙\uFE0E',
+    pieceName: 'Pawn',
+    coordinate: 'd3',
     tone: 'dark',
   },
   {
@@ -108,19 +113,29 @@ export const ROYAL_BOARD_SQUARES: BoardSquare[] = [
   },
 ];
 
-export const NAVIGABLE_SQUARES: ActiveBoardSquare[] = ROYAL_BOARD_SQUARES.filter(
-  (square): square is ActiveBoardSquare => !square.isEmpty
+export const NAVIGABLE_SQUARES: ActiveBoardSquare[] = ROYAL_BOARD_SQUARES;
+
+/** Primary top-level pages shown in the desktop header bar and footer sitemap. */
+export const PRIMARY_NAV_LINKS: ActiveBoardSquare[] = ROYAL_BOARD_SQUARES.filter(
+  (square) =>
+    square.id !== 'home' && square.id !== 'qualities'
 );
 
 export const BOARD_RANKS = ['5', '4', '3'];
 export const BOARD_FILES = ['d', 'e', 'f'];
 
-export function getSquareForPath(pathname: string): ActiveBoardSquare {
+export function getSquareForPath(
+  pathname: string,
+  hash = ''
+): ActiveBoardSquare {
   if (pathname.startsWith('/projects')) {
-    return NAVIGABLE_SQUARES.find((s) => s.id === 'projects')!;
+    return ROYAL_BOARD_SQUARES.find((s) => s.id === 'projects')!;
+  }
+  if (pathname === '/about' && hash === '#personal-qualities') {
+    return ROYAL_BOARD_SQUARES.find((s) => s.id === 'qualities')!;
   }
   return (
-    NAVIGABLE_SQUARES.find((s) => s.path === pathname) ??
-    NAVIGABLE_SQUARES.find((s) => s.id === 'home')!
+    ROYAL_BOARD_SQUARES.find((s) => s.path === pathname && !s.hash) ??
+    ROYAL_BOARD_SQUARES.find((s) => s.id === 'home')!
   );
 }

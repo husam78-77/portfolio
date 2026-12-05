@@ -1,24 +1,47 @@
+import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Award, BookOpen } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Award,
+  BadgeCheck,
+  BookOpen,
+  ExternalLink,
+  Maximize2,
+  X,
+} from 'lucide-react';
 import awardDuoPhoto from '../assets/Academic Award Presentation Duo.png';
 import { ACHIEVEMENTS_CONTENT } from '../data/portfolioData';
 import { PageTransition } from '../components/PageTransition';
 import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
+import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
+
+interface LightboxState {
+  src: string;
+  title: string;
+  subtitle: string;
+  caption: string;
+}
 
 export function AchievementsPage() {
-  const { award, publication, projectMilestones } = ACHIEVEMENTS_CONTENT;
+  const { award, publication, certifications, projectMilestones } =
+    ACHIEVEMENTS_CONTENT;
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeLightbox = useCallback(() => setLightbox(null), []);
+
+  useModalFocusTrap(Boolean(lightbox), dialogRef, closeLightbox);
 
   return (
     <PageTransition>
       <PageHeader
         eyebrow="Achievements"
-        title="Academic Recognition, Publication & Milestones"
-        subtitle="Genuine milestones from my software development journey at Universiti Teknikal Malaysia Melaka (UTeM), including academic award recognition and an accepted research publication."
-        badgeLabel="e3 · Honors & Research"
+        title="Academic Recognition, Publication & Certifications"
+        subtitle="Verified academic honors, a peer-published research paper, and professional certifications earned during my software development journey at Universiti Teknikal Malaysia Melaka (UTeM)."
+        badgeLabel="e3 · Honors & Credentials"
       />
 
-      {/* 1. Academic Award Photograph Feature (Full Uncropped Two-Person Photo) */}
+      {/* 1. Academic Award — Three Consecutive Years (Original Photograph Preserved) */}
       <section className="page-section">
         <div className="container">
           <Reveal>
@@ -66,7 +89,7 @@ export function AchievementsPage() {
 
       <hr className="section-divider" />
 
-      {/* 2. Accepted Research Publication — KINETIC BREACH */}
+      {/* 2. Research Publication & Certificate — IJRISS */}
       <section className="page-section">
         <div className="container">
           <Reveal>
@@ -74,7 +97,7 @@ export function AchievementsPage() {
               <div>
                 <span className="eyebrow">Research Publication</span>
                 <h2 className="serif-heading section-head__title">
-                  Accepted Academic Paper
+                  Published Academic Paper
                 </h2>
               </div>
               <Link to="/projects/kinetic-breach" className="btn btn--ghost">
@@ -84,61 +107,110 @@ export function AchievementsPage() {
             </div>
 
             <article className="publication-card">
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '0.75rem',
-                  marginBottom: '1rem',
-                }}
-              >
-                <span className="tag tag--sage">
-                  <BookOpen size={13} strokeWidth={1.8} />
-                  <span>{publication.status}</span>
-                </span>
-                <span className="tag">Final-Year Research · UTeM</span>
+              <div className="publication-card__grid">
+                {/* Left: Verified Bibliographic Details & Direct Paper Link */}
+                <div className="publication-card__content">
+                  <div className="project-showcase__badges" style={{ marginBottom: 0 }}>
+                    <span className="tag tag--sage">
+                      <BookOpen size={13} strokeWidth={1.8} />
+                      <span>{publication.status}</span>
+                    </span>
+                    <span className="tag">{publication.journalShort}</span>
+                    <span className="tag">ISSN {publication.issn}</span>
+                  </div>
+
+                  <h3 className="serif-heading publication-card__title">
+                    {publication.title}
+                  </h3>
+
+                  <p className="publication-card__author">
+                    {publication.author} · {publication.affiliation}
+                  </p>
+
+                  <p className="body-copy">{publication.abstractNote}</p>
+
+                  <div className="publication-card__actions">
+                    <a
+                      href={publication.paperUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--primary"
+                    >
+                      <span>Read Research Paper</span>
+                      <ExternalLink size={15} strokeWidth={1.9} />
+                    </a>
+
+                    <button
+                      type="button"
+                      className="btn btn--secondary"
+                      onClick={() =>
+                        setLightbox({
+                          src: publication.certificateSrc,
+                          title: 'IJRISS Research Publication Certificate',
+                          subtitle: `${publication.journal} · ISSN ${publication.issn}`,
+                          caption: `${publication.title} (${publication.volumeIssue}, ${publication.pages}, ${publication.date}).`,
+                        })
+                      }
+                    >
+                      <Maximize2 size={14} strokeWidth={1.8} />
+                      <span>Inspect Certificate</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Right: Framed Publication Certificate Preview */}
+                <div className="cert-preview">
+                  <button
+                    type="button"
+                    className="cert-preview__frame cert-preview__frame--landscape"
+                    onClick={() =>
+                      setLightbox({
+                        src: publication.certificateSrc,
+                        title: 'IJRISS Research Publication Certificate',
+                        subtitle: `${publication.journal} · ISSN ${publication.issn}`,
+                        caption: `${publication.title} (${publication.volumeIssue}, ${publication.pages}, ${publication.date}).`,
+                      })
+                    }
+                    aria-label="Open full-size IJRISS research publication certificate"
+                  >
+                    <img
+                      src={publication.certificateSrc}
+                      alt={publication.certificateAlt}
+                      className="cert-preview__img"
+                      loading="lazy"
+                    />
+                    <span className="cert-preview__zoom">
+                      <Maximize2 size={13} strokeWidth={1.8} />
+                      <span>Inspect</span>
+                    </span>
+                  </button>
+                  <p className="cert-preview__caption">
+                    Official publication certificate issued to {publication.author} by{' '}
+                    {publication.journalShort}.
+                  </p>
+                </div>
               </div>
-
-              <h3
-                className="serif-heading"
-                style={{
-                  fontSize: 'clamp(1.5rem, 2.8vw, 2.15rem)',
-                  marginBottom: '0.75rem',
-                  maxWidth: '44ch',
-                }}
-              >
-                {publication.title}
-              </h3>
-
-              <p
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.78rem',
-                  color: 'var(--lavender)',
-                  marginBottom: '1rem',
-                }}
-              >
-                {publication.author} · {publication.affiliation}
-              </p>
-
-              <p className="body-copy" style={{ maxWidth: '74ch' }}>
-                {publication.abstractNote}
-              </p>
 
               <div className="publication-meta-grid">
                 <div>
-                  <p className="meta-datum__label">Publication Status</p>
-                  <p className="meta-datum__value">{publication.status}</p>
+                  <p className="meta-datum__label">Journal</p>
+                  <p className="meta-datum__value">{publication.journal}</p>
                 </div>
                 <div>
-                  <p className="meta-datum__label">Research Focus</p>
-                  <p className="meta-datum__value">{publication.focusArea}</p>
+                  <p className="meta-datum__label">Volume &amp; Pages</p>
+                  <p className="meta-datum__value">
+                    {publication.volumeIssue} · {publication.pages}
+                  </p>
                 </div>
                 <div>
-                  <p className="meta-datum__label">Associated System</p>
-                  <p className="meta-datum__value">{publication.systemStack}</p>
+                  <p className="meta-datum__label">Publication Date</p>
+                  <p className="meta-datum__value">{publication.date}</p>
+                </div>
+                <div>
+                  <p className="meta-datum__label">DOI</p>
+                  <p className="meta-datum__value" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
+                    {publication.doi}
+                  </p>
                 </div>
               </div>
             </article>
@@ -148,7 +220,99 @@ export function AchievementsPage() {
 
       <hr className="section-divider" />
 
-      {/* 3. Key Software & Project Milestones */}
+      {/* 3. Professional Certifications & Industry Recognition — Oracle & iPetro */}
+      <section className="page-section">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">Certifications</span>
+                <h2 className="serif-heading section-head__title">
+                  Professional Credentials &amp; Industry Recognition
+                </h2>
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="certifications-grid">
+            {certifications.map((cert, idx) => (
+              <Reveal key={cert.id} delay={idx * 0.08}>
+                <article className="editorial-card cert-card">
+                  <button
+                    type="button"
+                    className="cert-preview__frame cert-preview__frame--card"
+                    onClick={() =>
+                      setLightbox({
+                        src: cert.imageSrc,
+                        title: cert.title,
+                        subtitle: cert.issuer,
+                        caption: `${cert.dateOrEvent} · ${cert.metaLabel}: ${cert.metaValue}`,
+                      })
+                    }
+                    aria-label={`Open full-size certificate for ${cert.title}`}
+                  >
+                    <img
+                      src={cert.imageSrc}
+                      alt={cert.imageAlt}
+                      className="cert-preview__img"
+                      loading="lazy"
+                    />
+                    <span className="cert-preview__zoom">
+                      <Maximize2 size={13} strokeWidth={1.8} />
+                      <span>Inspect</span>
+                    </span>
+                  </button>
+
+                  <div className="cert-card__body">
+                    <div className="project-showcase__badges" style={{ marginBottom: 0 }}>
+                      <span className="tag tag--sage">
+                        <BadgeCheck size={13} strokeWidth={1.8} />
+                        <span>{cert.badge}</span>
+                      </span>
+                      <span className="tag">{cert.dateOrEvent}</span>
+                    </div>
+
+                    <h3 className="serif-heading cert-card__title">
+                      {cert.title}
+                    </h3>
+
+                    <p className="cert-card__issuer">{cert.issuer}</p>
+
+                    <p className="body-copy" style={{ fontSize: '0.92rem' }}>
+                      {cert.summary}
+                    </p>
+
+                    <div className="cert-card__meta">
+                      <div>
+                        <p className="meta-datum__label">{cert.metaLabel}</p>
+                        <p
+                          className="meta-datum__value"
+                          style={{
+                            fontFamily:
+                              cert.metaLabel === 'Credential ID'
+                                ? 'var(--font-mono)'
+                                : 'inherit',
+                            fontSize:
+                              cert.metaLabel === 'Credential ID'
+                                ? '0.82rem'
+                                : '0.88rem',
+                          }}
+                        >
+                          {cert.metaValue}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <hr className="section-divider" />
+
+      {/* 4. Key Software & Project Milestones */}
       <section className="page-section">
         <div className="container">
           <Reveal>
@@ -205,6 +369,50 @@ export function AchievementsPage() {
           </div>
         </div>
       </section>
+
+      {/* Full-Resolution Certificate Lightbox Modal */}
+      {lightbox && (
+        <div
+          className="screenshot-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.title}
+          onClick={() => setLightbox(null)}
+        >
+          <div
+            ref={dialogRef}
+            tabIndex={-1}
+            className="screenshot-lightbox__dialog"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="screenshot-lightbox__bar">
+              <div>
+                <p className="screenshot-lightbox__title">{lightbox.title}</p>
+                <p className="screenshot-lightbox__sub">{lightbox.subtitle}</p>
+              </div>
+              <button
+                type="button"
+                className="royal-close-btn"
+                onClick={() => setLightbox(null)}
+                aria-label="Close full-size certificate"
+              >
+                <X size={15} />
+                <span>Close</span>
+              </button>
+            </div>
+
+            <div className="screenshot-lightbox__stage">
+              <img
+                src={lightbox.src}
+                alt={lightbox.title}
+                className="screenshot-lightbox__img"
+              />
+            </div>
+
+            <p className="screenshot-lightbox__caption">{lightbox.caption}</p>
+          </div>
+        </div>
+      )}
     </PageTransition>
   );
 }

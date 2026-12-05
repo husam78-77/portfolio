@@ -1,3 +1,9 @@
 node_modules/
 dist/
 *.tsbuildinfo
+
+# Keep private academic reports, raw certificate PDFs, and unused source archive out of public Git repos
+# (Local files remain preserved; public/images/ and public/models/ stay tracked for Vercel deployment)
+report/
+certificates/
+src/components/projects/kinetic-breach-demo/

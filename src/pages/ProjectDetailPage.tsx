@@ -25,7 +25,7 @@ export function ProjectDetailPage() {
             </h1>
             <p className="body-copy" style={{ marginBottom: '2rem' }}>
               The requested project case study could not be located. Return to
-              the Projects catalog to browse available works.
+              the Projects page to explore available works.
             </p>
             <Link to="/projects" className="btn btn--primary">
               <ArrowLeft size={15} />
@@ -37,10 +37,23 @@ export function ProjectDetailPage() {
     );
   }
 
-  const currentIndex = PROJECTS.findIndex((p) => p.slug === project.slug);
+  const completedOrInteractive = PROJECTS.filter(
+    (p) => p.status !== 'coming-soon'
+  );
+  const currentIndex = completedOrInteractive.findIndex(
+    (p) => p.slug === project.slug
+  );
   const previousProject =
-    PROJECTS[(currentIndex - 1 + PROJECTS.length) % PROJECTS.length];
-  const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
+    currentIndex >= 0
+      ? completedOrInteractive[
+          (currentIndex - 1 + completedOrInteractive.length) %
+            completedOrInteractive.length
+        ]
+      : completedOrInteractive[0];
+  const nextProject =
+    currentIndex >= 0
+      ? completedOrInteractive[(currentIndex + 1) % completedOrInteractive.length]
+      : completedOrInteractive[0];
 
   return (
     <PageTransition>
@@ -78,19 +91,33 @@ export function ProjectDetailPage() {
         </div>
       </section>
 
-      {/* Architectural Visual Header */}
+      {/* Primary Visual: Real Screenshot if Available, Otherwise Architectural Header */}
       <section className="page-section page-section--tight">
         <div className="container">
           <Reveal>
-            <div
-              style={{
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-sm)',
-                overflow: 'hidden',
-              }}
-            >
-              <ProjectVisualPlaceholder project={project} />
-            </div>
+            {project.screenshots.length > 0 ? (
+              <figure className="detail-lead-shot">
+                <img
+                  src={project.screenshots[0].src}
+                  alt={`${project.title} — ${project.screenshots[0].title}`}
+                  className="detail-lead-shot__img"
+                />
+                <figcaption className="project-showcase__caption">
+                  <strong>{project.screenshots[0].title}</strong>
+                  <span>{project.screenshots[0].caption}</span>
+                </figcaption>
+              </figure>
+            ) : (
+              <div
+                style={{
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: 'var(--radius-sm)',
+                  overflow: 'hidden',
+                }}
+              >
+                <ProjectVisualPlaceholder project={project} />
+              </div>
+            )}
           </Reveal>
         </div>
       </section>
@@ -114,6 +141,14 @@ export function ProjectDetailPage() {
                     Project Summary
                   </h2>
                   <p className="body-copy">{project.overview}</p>
+                  {project.problemStatement && (
+                    <p className="body-copy" style={{ marginTop: '1rem' }}>
+                      <strong style={{ color: 'var(--ivory)' }}>
+                        Problem Addressed:{' '}
+                      </strong>
+                      {project.problemStatement}
+                    </p>
+                  )}
                 </div>
               </Reveal>
 
@@ -154,6 +189,11 @@ export function ProjectDetailPage() {
                   >
                     Engineering Responsibilities
                   </h2>
+                  {project.roleSummary && (
+                    <p className="body-copy" style={{ marginBottom: '1rem' }}>
+                      {project.roleSummary}
+                    </p>
+                  )}
                   <ul className="detail-list">
                     {project.contributions.map((contribution, idx) => (
                       <li key={idx} className="detail-list__item">
@@ -165,9 +205,48 @@ export function ProjectDetailPage() {
                 </div>
               </Reveal>
 
+              {project.screenshots.length > 1 && (
+                <Reveal>
+                  <div>
+                    <span className="eyebrow">04 · Application Screenshots</span>
+                    <h2
+                      className="serif-heading"
+                      style={{
+                        fontSize: 'var(--text-2xl)',
+                        marginTop: '0.55rem',
+                        marginBottom: '1.25rem',
+                      }}
+                    >
+                      Documented Interface Screens
+                    </h2>
+                    <div className="detail-shots-grid">
+                      {project.screenshots.map((shot) => (
+                        <figure key={shot.src} className="detail-shot-card">
+                          <div className="detail-shot-card__media">
+                            <img
+                              src={shot.src}
+                              alt={`${project.title} — ${shot.title}`}
+                              loading="lazy"
+                            />
+                          </div>
+                          <figcaption className="project-showcase__caption">
+                            <strong>{shot.title}</strong>
+                            <span>{shot.caption}</span>
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  </div>
+                </Reveal>
+              )}
+
               <Reveal>
                 <div>
-                  <span className="eyebrow">04 · System Architecture</span>
+                  <span className="eyebrow">
+                    {project.screenshots.length > 1
+                      ? '05 · System Architecture'
+                      : '04 · System Architecture'}
+                  </span>
                   <h2
                     className="serif-heading"
                     style={{
@@ -209,6 +288,32 @@ export function ProjectDetailPage() {
                   </div>
                 </div>
               </Reveal>
+
+              {project.limitations && project.limitations.length > 0 && (
+                <Reveal>
+                  <div>
+                    <span className="eyebrow">Documented Scope &amp; Limitations</span>
+                    <h2
+                      className="serif-heading"
+                      style={{
+                        fontSize: 'var(--text-2xl)',
+                        marginTop: '0.55rem',
+                        marginBottom: '1.1rem',
+                      }}
+                    >
+                      Known Constraints
+                    </h2>
+                    <ul className="detail-list">
+                      {project.limitations.map((limit, idx) => (
+                        <li key={idx} className="detail-list__item">
+                          <span className="detail-list__marker">—</span>
+                          <span>{limit}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              )}
             </div>
 
             {/* Sidebar Dossier */}
@@ -263,10 +368,25 @@ export function ProjectDetailPage() {
                   ))}
                 </ul>
 
-                <Link to="/contact" className="btn btn--secondary" style={{ width: '100%' }}>
-                  <span>Request Walkthrough</span>
-                  <ArrowUpRight size={14} />
-                </Link>
+                {project.slug === 'kinetic-breach' ? (
+                  <Link
+                    to="/projects#kinetic-breach-live-demo"
+                    className="btn btn--primary"
+                    style={{ width: '100%' }}
+                  >
+                    <span>Launch Live Mini Demo</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                ) : (
+                  <Link
+                    to="/contact"
+                    className="btn btn--secondary"
+                    style={{ width: '100%' }}
+                  >
+                    <span>Request Walkthrough</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                )}
               </div>
             </aside>
           </div>
