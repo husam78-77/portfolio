@@ -1,35 +1,86 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Award, BookOpen } from 'lucide-react';
+import awardDuoPhoto from '../assets/Academic Award Presentation Duo.png';
 import { ACHIEVEMENTS_CONTENT } from '../data/portfolioData';
 import { PageTransition } from '../components/PageTransition';
 import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
 
 export function AchievementsPage() {
-  const { publication, academicAccomplishments, certifications, projectMilestones } =
-    ACHIEVEMENTS_CONTENT;
+  const { award, publication, projectMilestones } = ACHIEVEMENTS_CONTENT;
 
   return (
     <PageTransition>
       <PageHeader
         eyebrow="Achievements"
-        title="Research, Milestones & Recognition"
-        subtitle="Key project milestones alongside editable entries for the KINETIC BREACH research publication, academic honors, and technical certifications."
-        glyph="♚&#xFE0E;"
-        coordinate="e3"
-        pieceName="King"
+        title="Academic Recognition, Publication & Milestones"
+        subtitle="Genuine milestones from my software development journey at Universiti Teknikal Malaysia Melaka (UTeM), including academic award recognition and an accepted research publication."
+        badgeLabel="e3 · Honors & Research"
       />
 
-      {/* Featured Editable Research Publication */}
+      {/* 1. Academic Award Photograph Feature (Full Uncropped Two-Person Photo) */}
+      <section className="page-section">
+        <div className="container">
+          <Reveal>
+            <article className="award-feature">
+              <figure className="award-feature__photo-wrap">
+                <img
+                  src={awardDuoPhoto}
+                  alt="Husam Abdulatef Ahmed Yousef Harpah receiving an academic award certificate from a Universiti Teknikal Malaysia Melaka representative"
+                  className="award-feature__photo"
+                  loading="eager"
+                />
+              </figure>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+                  <span className="tag tag--sage">
+                    <Award size={13} strokeWidth={1.8} />
+                    <span>{award.tag}</span>
+                  </span>
+                  <span className="tag">{award.institutionShort}</span>
+                </div>
+
+                <h2
+                  className="serif-heading"
+                  style={{ fontSize: 'clamp(1.7rem, 3vw, 2.35rem)' }}
+                >
+                  {award.title}
+                </h2>
+
+                <p className="body-copy">{award.description}</p>
+
+                <ul className="detail-list">
+                  {award.highlights.map((point, idx) => (
+                    <li key={idx} className="detail-list__item">
+                      <span className="detail-list__marker">0{idx + 1}</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </Reveal>
+        </div>
+      </section>
+
+      <hr className="section-divider" />
+
+      {/* 2. Accepted Research Publication — KINETIC BREACH */}
       <section className="page-section">
         <div className="container">
           <Reveal>
             <div className="section-head">
               <div>
-                <span className="eyebrow">Publications</span>
+                <span className="eyebrow">Research Publication</span>
                 <h2 className="serif-heading section-head__title">
-                  Research Output
+                  Accepted Academic Paper
                 </h2>
               </div>
-              <span className="tag tag--editable">Editable Publication Entry</span>
+              <Link to="/projects/kinetic-breach" className="btn btn--ghost">
+                <span>View KINETIC BREACH System</span>
+                <ArrowUpRight size={15} />
+              </Link>
             </div>
 
             <article className="publication-card">
@@ -43,8 +94,11 @@ export function AchievementsPage() {
                   marginBottom: '1rem',
                 }}
               >
-                <span className="tag tag--sage">Final-Year Research · UTeM</span>
-                <span className="tag tag--editable">{publication.status}</span>
+                <span className="tag tag--sage">
+                  <BookOpen size={13} strokeWidth={1.8} />
+                  <span>{publication.status}</span>
+                </span>
+                <span className="tag">Final-Year Research · UTeM</span>
               </div>
 
               <h3
@@ -52,7 +106,7 @@ export function AchievementsPage() {
                 style={{
                   fontSize: 'clamp(1.5rem, 2.8vw, 2.15rem)',
                   marginBottom: '0.75rem',
-                  maxWidth: '42ch',
+                  maxWidth: '44ch',
                 }}
               >
                 {publication.title}
@@ -62,47 +116,29 @@ export function AchievementsPage() {
                 style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.78rem',
-                  color: 'var(--ivory-muted)',
+                  color: 'var(--lavender)',
                   marginBottom: '1rem',
                 }}
               >
-                {publication.authors}
+                {publication.author} · {publication.affiliation}
               </p>
 
-              <p className="body-copy" style={{ maxWidth: '72ch' }}>
+              <p className="body-copy" style={{ maxWidth: '74ch' }}>
                 {publication.abstractNote}
               </p>
 
               <div className="publication-meta-grid">
                 <div>
-                  <p className="meta-datum__label">Venue / Journal</p>
-                  <p className="meta-datum__value--placeholder">
-                    {publication.venue}
-                  </p>
+                  <p className="meta-datum__label">Publication Status</p>
+                  <p className="meta-datum__value">{publication.status}</p>
                 </div>
                 <div>
-                  <p className="meta-datum__label">Publication Date</p>
-                  <p className="meta-datum__value--placeholder">
-                    {publication.date}
-                  </p>
+                  <p className="meta-datum__label">Research Focus</p>
+                  <p className="meta-datum__value">{publication.focusArea}</p>
                 </div>
                 <div>
-                  <p className="meta-datum__label">Volume / Issue</p>
-                  <p className="meta-datum__value--placeholder">
-                    {publication.volumeIssue}
-                  </p>
-                </div>
-                <div>
-                  <p className="meta-datum__label">DOI</p>
-                  <p className="meta-datum__value--placeholder">
-                    {publication.doi}
-                  </p>
-                </div>
-                <div>
-                  <p className="meta-datum__label">Publication URL</p>
-                  <p className="meta-datum__value--placeholder">
-                    {publication.url}
-                  </p>
+                  <p className="meta-datum__label">Associated System</p>
+                  <p className="meta-datum__value">{publication.systemStack}</p>
                 </div>
               </div>
             </article>
@@ -112,7 +148,7 @@ export function AchievementsPage() {
 
       <hr className="section-divider" />
 
-      {/* Relevant Project Milestones */}
+      {/* 3. Key Software & Project Milestones */}
       <section className="page-section">
         <div className="container">
           <Reveal>
@@ -120,16 +156,23 @@ export function AchievementsPage() {
               <div>
                 <span className="eyebrow">Engineering Track</span>
                 <h2 className="serif-heading section-head__title">
-                  Relevant Project Milestones
+                  Key Software Milestones
                 </h2>
               </div>
+              <Link to="/projects" className="btn btn--secondary">
+                <span>Browse Projects</span>
+                <ArrowUpRight size={15} />
+              </Link>
             </div>
           </Reveal>
 
           <div className="skills-grid">
             {projectMilestones.map((milestone, idx) => (
               <Reveal key={milestone.title} delay={idx * 0.06}>
-                <article className="editorial-card" style={{ height: '100%' }}>
+                <article
+                  className="editorial-card editorial-card--interactive"
+                  style={{ height: '100%' }}
+                >
                   <div
                     style={{
                       display: 'flex',
@@ -159,88 +202,6 @@ export function AchievementsPage() {
                 </article>
               </Reveal>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <hr className="section-divider" />
-
-      {/* Academic Accomplishments & Certifications Placeholders */}
-      <section className="page-section">
-        <div className="container">
-          <div className="skills-grid">
-            <Reveal>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '0.75rem',
-                  }}
-                >
-                  <div>
-                    <span className="eyebrow">Academic Accomplishments</span>
-                    <h2
-                      className="serif-heading"
-                      style={{ fontSize: 'var(--text-2xl)', marginTop: '0.45rem' }}
-                    >
-                      Honors &amp; Awards
-                    </h2>
-                  </div>
-                </div>
-
-                {academicAccomplishments.map((item, idx) => (
-                  <article key={idx} className="placeholder-panel">
-                    <div className="placeholder-panel__header">
-                      <span className="tag tag--editable">Editable Slot</span>
-                      <span className="muted-note" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem' }}>
-                        {item.meta}
-                      </span>
-                    </div>
-                    <h3
-                      className="serif-heading"
-                      style={{ fontSize: '1.3rem', marginBottom: '0.45rem' }}
-                    >
-                      {item.title}
-                    </h3>
-                    <p className="body-copy">{item.detail}</p>
-                  </article>
-                ))}
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
-                <div>
-                  <span className="eyebrow">Credentials</span>
-                  <h2
-                    className="serif-heading"
-                    style={{ fontSize: 'var(--text-2xl)', marginTop: '0.45rem' }}
-                  >
-                    Certifications
-                  </h2>
-                </div>
-
-                {certifications.map((cert, idx) => (
-                  <article key={idx} className="placeholder-panel">
-                    <div className="placeholder-panel__header">
-                      <span className="tag tag--editable">Editable Slot</span>
-                      <span className="muted-note" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem' }}>
-                        {cert.meta}
-                      </span>
-                    </div>
-                    <h3
-                      className="serif-heading"
-                      style={{ fontSize: '1.3rem', marginBottom: '0.35rem' }}
-                    >
-                      {cert.title}
-                    </h3>
-                    <p className="body-copy">{cert.issuer}</p>
-                  </article>
-                ))}
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>

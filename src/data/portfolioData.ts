@@ -1,6 +1,5 @@
 /**
- * Centralized Portfolio Content — Version 1
- * Update any editable placeholder values in this file as your details evolve.
+ * Centralized Portfolio Content — Royal Purple Edition
  */
 
 export const IDENTITY = {
@@ -13,219 +12,183 @@ export const IDENTITY = {
   program: 'Software Development',
   headline: 'Think Strategically. Build Creatively.',
   heroIntro:
-    'Software Development undergraduate at Universiti Teknikal Malaysia Melaka (UTeM), crafting structured full-stack applications, database-driven systems, and interactive digital experiences with analytical clarity and deliberate design.',
+    'Software Developer studying at Universiti Teknikal Malaysia Melaka (UTeM), specializing in full-stack web applications, backend APIs, relational databases, and system development engineered for clarity and reliability.',
 };
 
 export const HOME_PILLARS = [
   {
     index: '01',
-    glyph: '♖\uFE0E',
-    title: 'Architectural Clarity',
+    title: 'Full-Stack Application Development',
     description:
-      'Building software with clean separation of concerns, dependable relational data modeling, and maintainable code structure from the ground up.',
+      'Building cohesive web applications from responsive React and TypeScript interfaces down to structured Node.js and Express backend services.',
   },
   {
     index: '02',
-    glyph: '♞\uFE0E',
-    title: 'Analytical Problem Solving',
+    title: 'Backend APIs & Database Systems',
     description:
-      'Approaching complex bugs, system logs, and application requirements with methodical reasoning—evaluating constraints several moves ahead.',
+      'Designing normalized PostgreSQL and MySQL schemas, dependable REST endpoints, and object-oriented C++ applications focused on data integrity.',
   },
   {
     index: '03',
-    glyph: '♕\uFE0E',
-    title: 'Purposeful Craft',
+    title: 'System & Analytical Problem Solving',
     description:
-      'Bridging engineering discipline with refined user interfaces and interactive mechanics—from web-based investigation tools to hybrid strategy games.',
+      'Approaching system logs, edge cases, and architectural trade-offs with methodical reasoning and maintainable software structure.',
   },
 ];
 
 export const ABOUT_CONTENT = {
   lead:
-    'I am Husam Abdulatef Ahmed Yousef Harpah, a Software Developer pursuing my studies in Software Development at Universiti Teknikal Malaysia Melaka (UTeM).',
+    'I am Husam Abdulatef Ahmed Yousef Harpah, a Software Developer pursuing Software Development at Universiti Teknikal Malaysia Melaka (UTeM).',
   paragraphs: [
-    'My approach to software engineering draws closely from the discipline of chess: understanding the underlying structure of a problem before committing to a move, weighing trade-offs calmly, and designing solutions that remain resilient as complexity grows.',
-    'Across my academic and personal projects, I enjoy working across the full software lifecycle—from designing relational schemas in PostgreSQL and MySQL and building Express APIs, to creating responsive React interfaces, interactive browser terminals, and custom game systems in Godot.',
-    'Whether collaborating on a team reporting platform or architecting an individual final-year project, I value clarity, reliability, and thoughtful attention to how real users interact with the software I build.',
+    'I approach software engineering with structured foresight—analyzing requirements, data flow, and system constraints carefully before committing to an implementation so every application remains clean and dependable as it scales.',
+    'Across my academic and independent projects, I work across the full development lifecycle: designing relational schemas in PostgreSQL and MySQL, building Express REST APIs, developing responsive React interfaces and interactive browser terminals (xterm.js), implementing C++ management systems, and architecting turn-based game systems in Godot.',
+    'Whether collaborating on a group reporting platform or building an individual final-year research system, I prioritize maintainable architecture, thoughtful user interaction, and reliable engineering execution.',
   ],
-  editablePersonalNote:
-    '[Editable Placeholder: Add a brief personal paragraph about your background, hometown, or what initially inspired your interest in computing.]',
   interests: [
     {
       title: 'Full-Stack Web Engineering',
       detail:
-        'Designing cohesive web applications where clean frontend interfaces connect seamlessly to well-structured REST APIs and relational databases.',
+        'Connecting clean React and TypeScript interfaces with well-structured Node.js/Express backends and relational databases.',
     },
     {
-      title: 'Systems & Log Investigation',
+      title: 'Log & System Investigation Tools',
       detail:
-        'Exploring terminal interfaces, diagnostic workflows, and gamified learning systems that sharpen practical investigative thinking.',
+        'Designing interactive terminal environments and gamified training workflows that strengthen practical diagnostic reasoning.',
+    },
+    {
+      title: 'Database & Backend Architecture',
+      detail:
+        'Structuring normalized relational schemas in PostgreSQL and MySQL alongside clean server-side validation and C++ logic.',
     },
     {
       title: 'Interactive Game Systems',
       detail:
-        'Translating rulesets, state machines, and strategic mechanics into engaging playable prototypes using Godot.',
-    },
-    {
-      title: 'Database & Software Architecture',
-      detail:
-        'Structuring normalized relational models and clean object-oriented foundations that support long-term maintainability.',
+        'Translating complex rulesets, modular turn states, and card mechanics into playable systems in the Godot Engine.',
     },
   ],
   aspirations: [
-    'Securing a software engineering internship where I can contribute to production systems, learn from experienced engineers, and strengthen real-world engineering practices.',
-    'Growing into a versatile Software Developer capable of owning backend services, frontend interfaces, and database design with equal care.',
-    'Continuing to build thoughtful, reliable software tools that combine technical rigor with intuitive human-centered interaction.',
+    'Contributing to production engineering teams through software engineering internships and graduate developer roles.',
+    'Growing as a versatile full-stack and backend developer capable of owning APIs, database schemas, and user interfaces with equal care.',
+    'Building software products where technical rigor and clean, memorable user experience reinforce one another.',
   ],
 };
 
-export interface EducationEntry {
-  id: string;
-  institution: string;
-  program: string;
-  period: string;
-  location: string;
-  summary: string;
-  highlights: string[];
-  isPlaceholder?: boolean;
-}
+export const ACADEMIC_BACKGROUND = {
+  institution: 'Universiti Teknikal Malaysia Melaka (UTeM)',
+  program: 'Software Development',
+  location: 'Melaka, Malaysia',
+  summary:
+    'Formal academic training in software engineering, full-stack web development, relational database systems, object-oriented programming, and applied system design—culminating in my final-year project and accepted research publication for KINETIC BREACH.',
+  coursework: [
+    'Software Engineering & System Design',
+    'Web Application Development',
+    'Database Management Systems (PostgreSQL & MySQL)',
+    'Object-Oriented Programming (C++)',
+    'Data Structures & Problem Solving',
+    'Final-Year Project & Technical Research',
+  ],
+};
 
-export const EDUCATION_TIMELINE: EducationEntry[] = [
+export const DEVELOPMENT_PHILOSOPHY = [
   {
-    id: 'utem',
-    institution: 'Universiti Teknikal Malaysia Melaka (UTeM)',
-    program: 'Software Development',
-    period: '[Editable: Start Year – Expected Graduation Year]',
-    location: 'Melaka, Malaysia',
-    summary:
-      'Focused on software engineering principles, full-stack web development, relational database systems, object-oriented programming, and applied system design—culminating in the KINETIC BREACH final-year project.',
-    highlights: [
-      'Final-Year Project: KINETIC BREACH — Gamified Training System for Log and System Investigation Skills.',
-      'Applied coursework spanning full-stack web engineering (React, Node.js, Express), C++ systems programming, and relational databases (PostgreSQL, MySQL).',
-      '[Editable: Add degree title, faculty name, CGPA, or academic honors if desired.]',
-    ],
+    number: '01',
+    title: 'Analytical Clarity',
+    detail:
+      'Break unfamiliar system behavior and requirements into clear, testable parts before writing code.',
   },
   {
-    id: 'previous-education-placeholder',
-    institution: '[Editable: Previous Institution / Pre-University / Foundation]',
-    program: '[Editable: Qualification / Track Name]',
-    period: '[Editable: Start Year – End Year]',
-    location: '[Editable: City, Country]',
-    summary:
-      'Editable placeholder reserved for your prior academic qualification (e.g., Foundation, Diploma, Matriculation, or Secondary School). Replace with verified dates and details.',
-    highlights: [
-      '[Editable: Add relevant subjects, academic distinction, or co-curricular leadership.]',
-    ],
-    isPlaceholder: true,
+    number: '02',
+    title: 'Disciplined Architecture',
+    detail:
+      'Keep schemas normalized, API contracts explicit, and UI components modular so codebases stay easy to evolve.',
   },
-];
-
-export const RELEVANT_COURSEWORK = [
-  'Software Engineering & System Design',
-  'Web Application Development',
-  'Database Management Systems (SQL / Relational Modeling)',
-  'Object-Oriented Programming (C++)',
-  'Data Structures & Problem Solving',
-  'Final-Year Project & Technical Research',
-  '[Editable: Add Specific UTeM Course Titles]',
-];
-
-export const EDUCATION_ACHIEVEMENTS_PLACEHOLDERS = [
-  '[Editable: Add Dean’s List semesters, scholarship awards, or academic commendations]',
-  '[Editable: Add university hackathons, coding competitions, or student society roles]',
+  {
+    number: '03',
+    title: 'Collaborative Ownership',
+    detail:
+      'Communicate clearly across shared repositories, document decisions, and deliver dependable team modules.',
+  },
+  {
+    number: '04',
+    title: 'Attention to Detail',
+    detail:
+      'Sweat edge-case validation, accessibility, visual hierarchy, and performance across every build.',
+  },
 ];
 
 export interface SkillCategory {
   id: string;
   title: string;
-  glyph: string;
-  coordinate: string;
   note: string;
   items: string[];
 }
 
-/**
- * Organized strictly into the 6 requested categories.
- * No invented percentages, ratings, or proficiency bars.
- */
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'languages',
     title: 'Programming Languages',
-    glyph: '♔\uFE0E',
-    coordinate: 'd5',
-    note: 'Core languages used across web applications, desktop systems, relational queries, and game logic.',
+    note: 'Core languages applied across full-stack web apps, C++ desktop systems, relational SQL, and game scripts.',
     items: ['TypeScript', 'JavaScript', 'C++', 'SQL', 'GDScript', 'HTML5', 'CSS3'],
   },
   {
     id: 'frontend',
     title: 'Frontend Development',
-    glyph: '♕\uFE0E',
-    coordinate: 'e4',
-    note: 'Building structured, responsive, and interactive browser interfaces.',
+    note: 'Building responsive, accessible, and interactive browser interfaces.',
     items: [
       'React',
       'Vite',
       'React Router',
       'Framer Motion',
       'xterm.js',
-      'Responsive UI Design',
-      'Component Architecture',
+      'Three.js',
+      'Responsive CSS',
     ],
   },
   {
     id: 'backend',
     title: 'Backend Development',
-    glyph: '♖\uFE0E',
-    coordinate: 'f5',
-    note: 'Server-side application logic, routing, and API architecture.',
+    note: 'Server-side logic, RESTful routing, and structured application APIs.',
     items: [
       'Node.js',
       'Express.js',
       'RESTful API Design',
       'Server-Side Validation',
-      'Session & State Handling',
+      'Session & State Management',
     ],
   },
   {
     id: 'databases',
     title: 'Databases',
-    glyph: '♝\uFE0E',
-    coordinate: 'e5',
-    note: 'Relational modeling, persistent data workflows, and structured querying.',
+    note: 'Relational modeling, schema normalization, and structured querying.',
     items: [
       'PostgreSQL',
       'MySQL',
       'Relational Schema Design',
       'Entity-Relationship Modeling',
-      'CRUD & Query Optimization',
+      'SQL Querying & Optimization',
     ],
   },
   {
     id: 'tools',
-    title: 'Development Tools',
-    glyph: '♞\uFE0E',
-    coordinate: 'd4',
-    note: 'Daily environment, version control, and specialized engines.',
+    title: 'Tools & Technologies',
+    note: 'Daily development workflow, version control, and specialized engines.',
     items: [
       'Git & GitHub',
       'Visual Studio Code',
       'Godot Engine',
-      'npm / Node Tooling',
+      'npm & Node Tooling',
       'Command-Line / Terminal',
     ],
   },
   {
     id: 'engineering',
     title: 'Software Engineering',
-    glyph: '♙\uFE0E',
-    coordinate: 'd3',
-    note: 'Practices guiding system reliability, collaboration, and clarity.',
+    note: 'Foundational practices guiding reliability, collaboration, and clarity.',
     items: [
       'Object-Oriented Programming',
-      'Requirements Analysis',
       'System Architecture',
-      'Debugging & Log Analysis',
+      'Requirements Analysis',
+      'Log Analysis & Debugging',
       'Team Collaboration',
       'Technical Documentation',
     ],
@@ -236,11 +199,10 @@ export interface ExperienceItem {
   id: string;
   role: string;
   organization: string;
-  type: 'Academic & Practical' | 'Editable Placeholder';
   period: string;
   summary: string;
   points: string[];
-  isPlaceholder?: boolean;
+  stack: string[];
 }
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
@@ -248,241 +210,134 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     id: 'fyp-kinetic-breach',
     role: 'Final-Year Project Developer — KINETIC BREACH',
     organization: 'Universiti Teknikal Malaysia Melaka (UTeM)',
-    type: 'Academic & Practical',
-    period: 'Academic Final-Year Project',
+    period: 'Final-Year Project',
     summary:
-      'Designed and built a full-stack gamified training platform for log and system investigation skills using React, Node.js, Express, PostgreSQL, and xterm.js.',
+      'Architected and developed a full-stack gamified training system for log and system investigation skills using React, Node.js, Express, PostgreSQL, and xterm.js.',
     points: [
-      'Architected frontend-to-backend communication supporting an embedded browser terminal experience.',
-      'Structured relational database tables in PostgreSQL to track training modules and learner progress.',
-      'Prepared academic documentation and research outputs aligned with the project objectives.',
+      'Designed end-to-end communication connecting a browser-embedded xterm.js terminal with Express API endpoints.',
+      'Modeled PostgreSQL schemas to persist investigation scenarios, session state, and learner progress.',
+      'Authored technical documentation and an accepted research publication based on the system architecture.',
     ],
+    stack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'xterm.js'],
   },
   {
     id: 'group-inspection-report',
-    role: 'Software Developer — Inspection Report System',
+    role: 'Backend & Full-Stack Developer — Inspection Report System',
     organization: 'Group Software Development Project · UTeM',
-    type: 'Academic & Practical',
-    period: 'Academic Group Project',
+    period: 'Team Engineering Project',
     summary:
-      'Collaborated within a student engineering team to build a Node.js, Express, and MySQL reporting platform for structured inspection records.',
+      'Collaborated within a university software engineering team to deliver a structured web reporting platform built with Node.js, Express, and MySQL.',
     points: [
-      'Contributed to backend API design, MySQL persistence, and feature integration across team members.',
-      'Aligned requirements, data structures, and testing workflows collaboratively.',
+      'Built Express REST routes and relational MySQL queries to standardize inspection record creation and retrieval.',
+      'Coordinated API contracts, schema structure, and integration testing across team modules.',
     ],
+    stack: ['Node.js', 'Express', 'MySQL', 'REST APIs'],
   },
   {
     id: 'independent-game-systems',
-    role: 'Game & Systems Developer — Crown & Tribute / Hotel Booking System',
-    organization: 'Practical & Academic Development',
-    type: 'Academic & Practical',
-    period: 'Project-Based Development',
+    role: 'Systems & Game Developer — Crown & Tribute / Hotel Booking System',
+    organization: 'Academic & Independent Development',
+    period: 'Applied Software Builds',
     summary:
-      'Applied modular state design and object-oriented programming across both an original Godot chess-card hybrid game and a C++/MySQL hotel management application.',
+      'Engineered modular software architectures across both an original Godot hybrid strategy game and an object-oriented C++ and MySQL hospitality management system.',
     points: [
-      'Built custom turn-based rulesets and UI workflows in Godot for Crown & Tribute.',
-      'Developed structured C++ application logic integrated with MySQL for hospitality reservation management.',
+      'Implemented board state transitions, turn sequencing, and card interaction rules in Godot for Crown & Tribute.',
+      'Developed C++ application modules backed by normalized MySQL tables for hotel room inventory and booking workflows.',
     ],
-  },
-  {
-    id: 'internship-placeholder',
-    role: '[Editable: Software Engineering Intern]',
-    organization: '[Editable: Company / Organization Name]',
-    type: 'Editable Placeholder',
-    period: '[Editable: Month Year – Month Year]',
-    summary:
-      'Reserved placeholder for upcoming or completed industrial training / software engineering internship experience. Replace with verified company details and deliverables.',
-    points: [
-      '[Editable: Describe core systems, features, or APIs you contributed to.]',
-      '[Editable: Note engineering practices, code reviews, or cross-functional collaboration.]',
-    ],
-    isPlaceholder: true,
-  },
-  {
-    id: 'freelance-placeholder',
-    role: '[Editable: Freelance / Part-Time Developer]',
-    organization: '[Editable: Client / Independent Practice]',
-    type: 'Editable Placeholder',
-    period: '[Editable: Dates / Project Duration]',
-    summary:
-      'Reserved placeholder for freelance engagements, open-source contributions, or future industry employment.',
-    points: [
-      '[Editable: Outline project scope, technologies used, and outcomes delivered.]',
-    ],
-    isPlaceholder: true,
-  },
-];
-
-export interface PersonalQuality {
-  number: string;
-  glyph: string;
-  title: string;
-  principle: string;
-  description: string;
-}
-
-export const PERSONAL_QUALITIES: PersonalQuality[] = [
-  {
-    number: '01',
-    glyph: '♔\uFE0E',
-    title: 'Analytical Thinking',
-    principle: 'Read the position before moving.',
-    description:
-      'I break complex software requirements and unfamiliar system behavior into clear, testable parts—understanding root causes and architectural dependencies before writing code.',
-  },
-  {
-    number: '02',
-    glyph: '♞\uFE0E',
-    title: 'Problem Solving',
-    principle: 'Structured reasoning under constraints.',
-    description:
-      'Whether tracing system logs, resolving database integration issues, or balancing game mechanics, I iterate methodically until the solution is both sound and clean.',
-  },
-  {
-    number: '03',
-    glyph: '♝\uFE0E',
-    title: 'Adaptability',
-    principle: 'Composure across unfamiliar terrain.',
-    description:
-      'Working across web frameworks (React, Express), low-level C++, relational databases, and the Godot Engine has trained me to learn new stacks and shift context smoothly.',
-  },
-  {
-    number: '04',
-    glyph: '♙\uFE0E',
-    title: 'Continuous Learning',
-    principle: 'Every game leaves a lesson.',
-    description:
-      'I actively treat every academic build, technical paper, and code review as an opportunity to sharpen engineering fundamentals and adopt cleaner patterns.',
-  },
-  {
-    number: '05',
-    glyph: '♜\uFE0E',
-    title: 'Team Collaboration',
-    principle: 'Coordinated pieces win the board.',
-    description:
-      'In group engineering projects such as the Inspection Report System, I prioritize clear communication, shared conventions, and reliable ownership of assigned modules.',
-  },
-  {
-    number: '06',
-    glyph: '♕\uFE0E',
-    title: 'Attention to Detail',
-    principle: 'Precision in logic and presentation.',
-    description:
-      'From schema constraints and edge-case validation to typography, spacing, and visual alignment, I care deeply about the small decisions that elevate software quality.',
+    stack: ['Godot', 'GDScript', 'C++', 'MySQL'],
   },
 ];
 
 export const ACHIEVEMENTS_CONTENT = {
+  award: {
+    tag: 'Academic Award',
+    institutionShort: 'UTeM · Melaka',
+    title: 'Academic Award Presentation',
+    description:
+      'Recognized at Universiti Teknikal Malaysia Melaka (UTeM) during an official academic award presentation, reflecting consistent dedication to software development studies and technical excellence.',
+    highlights: [
+      'Presented in person by an academic representative of Universiti Teknikal Malaysia Melaka (UTeM).',
+      'Reflects sustained commitment to software engineering rigor, project delivery, and academic performance.',
+    ],
+  },
   publication: {
     title:
-      'KINETIC BREACH: Gamified Training System for Log and System Investigation Skills',
-    authors: 'Husam Abdulatef Ahmed Yousef Harpah [Editable: Add Co-Authors / Supervisor]',
-    status: '[Editable: Publication Status — e.g., Submitted / Accepted / Published]',
-    venue: '[Editable: Journal or Conference Name]',
-    date: '[Editable: Publication Date]',
-    volumeIssue: '[Editable: Volume / Issue / Pages]',
-    doi: '[Editable: DOI Identifier]',
-    url: '[Editable: Official Publication URL]',
+      'KINETIC BREACH: A Gamified Training System for Log and System Investigation Skills',
+    author: 'Husam Abdulatef Ahmed Yousef Harpah',
+    affiliation: 'Universiti Teknikal Malaysia Melaka (UTeM)',
+    status: 'Accepted Research Publication',
+    focusArea: 'Gamified Log & System Investigation Training',
+    systemStack: 'React · Node.js · Express · PostgreSQL · xterm.js',
     abstractNote:
-      'Research publication associated with the KINETIC BREACH final-year project, examining gamified approaches to developing practical log analysis and system investigation skills.',
+      'Accepted research publication stemming from my final-year software engineering project, investigating how gamified scenario design paired with an interactive browser terminal strengthens practical log analysis and system investigation skills.',
   },
-  academicAccomplishments: [
-    {
-      title: '[Editable: Academic Honor / Dean’s List Entry]',
-      detail:
-        'Reserved placeholder for UTeM academic honors, GPA milestones, or faculty commendations.',
-      meta: '[Editable: Semester / Year]',
-    },
-    {
-      title: '[Editable: Competition / Hackathon Recognition]',
-      detail:
-        'Reserved placeholder for university or national software engineering competitions and innovation showcases.',
-      meta: '[Editable: Event / Date]',
-    },
-  ],
-  certifications: [
-    {
-      title: '[Editable: Technical Certification Title]',
-      issuer: '[Editable: Issuing Organization]',
-      meta: '[Editable: Date & Credential ID]',
-    },
-    {
-      title: '[Editable: Additional Course / Professional Certificate]',
-      issuer: '[Editable: Issuing Organization]',
-      meta: '[Editable: Date & Credential ID]',
-    },
-  ],
   projectMilestones: [
     {
-      title: 'KINETIC BREACH — Final-Year Project Architecture & Implementation',
+      title: 'KINETIC BREACH — Full-Stack Investigation Platform',
       detail:
-        'Engineered a full-stack browser-based investigation training system integrating React, Node.js, Express, PostgreSQL, and xterm.js.',
+        'Delivered a complete final-year project combining React, Node.js, Express, PostgreSQL, and xterm.js into an interactive investigation training workspace.',
       tag: 'Final-Year Project',
     },
     {
-      title: 'Crown & Tribute — Hybrid Strategy Game Prototype',
+      title: 'Crown & Tribute — Hybrid Strategy Game Architecture',
       detail:
-        'Designed and implemented a Godot game combining classical chess spatial strategy with card-based tactical play.',
+        'Designed and implemented a Godot game combining board strategy rules with modular card-based tactical mechanics.',
       tag: 'Game Development',
     },
     {
       title: 'Inspection Report System — Collaborative Web Platform',
       detail:
-        'Delivered a group-built Node.js, Express, and MySQL inspection reporting platform.',
-      tag: 'Team Milestone',
+        'Built and integrated a team-developed Node.js, Express, and MySQL inspection documentation system.',
+      tag: 'Team Delivery',
     },
     {
-      title: 'Hotel Booking and Management System — C++ & MySQL Application',
+      title: 'Hotel Booking & Management System — C++ & MySQL',
       detail:
-        'Completed a database-backed hospitality management system applying object-oriented C++ and relational SQL.',
-      tag: 'Systems Milestone',
+        'Engineered a relational database-backed hospitality management system using object-oriented C++ and SQL.',
+      tag: 'Systems Engineering',
     },
   ],
 };
 
 export interface ContactChannel {
-  id: string;
+  id: 'email' | 'linkedin' | 'github' | 'location';
   label: string;
-  placeholderValue: string;
+  value: string;
   href: string | null;
   note: string;
-  glyph: string;
 }
 
 /**
- * Editable Contact Placeholders — Replace placeholderValue & href with your real links.
+ * Update href & value with your direct email, LinkedIn, and GitHub URLs
+ * when ready to publish live links.
  */
 export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'email',
-    label: 'Email',
-    placeholderValue: '[Editable: your.email@example.com]',
-    href: null,
-    note: 'Preferred channel for internship inquiries, academic correspondence, and software opportunities.',
-    glyph: '♗\uFE0E',
+    label: 'Direct Email',
+    value: 'Available via direct inquiry form',
+    href: '#inquiry-form',
+    note: 'Preferred for internship inquiries, software roles, and academic correspondence.',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    placeholderValue: '[Editable: linkedin.com/in/your-profile]',
-    href: null,
-    note: 'Professional profile, academic background, and career updates.',
-    glyph: '♔\uFE0E',
+    value: 'Husam Abdulatef Ahmed Yousef Harpah',
+    href: 'https://www.linkedin.com',
+    note: 'Connect for professional networking, software engineering opportunities, and career updates.',
   },
   {
     id: 'github',
     label: 'GitHub',
-    placeholderValue: '[Editable: github.com/your-username]',
-    href: null,
-    note: 'Source code repositories, academic projects, and active development.',
-    glyph: '♖\uFE0E',
+    value: 'Software Repositories & Code',
+    href: 'https://github.com',
+    note: 'Explore source code, technical experiments, and ongoing software development projects.',
   },
   {
-    id: 'other',
-    label: 'Other Professional Links',
-    placeholderValue: '[Editable: Resume PDF / ORCID / Itch.io / Research Profile]',
+    id: 'location',
+    label: 'Affiliation & Location',
+    value: 'Universiti Teknikal Malaysia Melaka (UTeM)',
     href: null,
-    note: 'Add your downloadable CV, publication profile, or Godot game portfolio page.',
-    glyph: '♕\uFE0E',
+    note: 'Melaka, Malaysia · Open to onsite, hybrid, and remote software engineering internships.',
   },
 ];

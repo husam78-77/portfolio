@@ -2,18 +2,14 @@ interface PageHeaderProps {
   eyebrow: string;
   title: string;
   subtitle: string;
-  glyph: string;
-  coordinate: string;
-  pieceName: string;
+  badgeLabel: string;
 }
 
 export function PageHeader({
   eyebrow,
   title,
   subtitle,
-  glyph,
-  coordinate,
-  pieceName,
+  badgeLabel,
 }: PageHeaderProps) {
   return (
     <section className="page-header">
@@ -21,12 +17,7 @@ export function PageHeader({
         <div className="page-header__top">
           <span className="eyebrow">{eyebrow}</span>
           <span className="page-header__badge">
-            <span className="page-header__badge-glyph" aria-hidden="true">
-              {glyph}
-            </span>
-            <span>
-              {coordinate} · {pieceName}
-            </span>
+            <span>{badgeLabel}</span>
           </span>
         </div>
 

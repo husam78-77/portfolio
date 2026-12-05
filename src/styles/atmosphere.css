@@ -1,7 +1,5 @@
 /* ==========================================================================
-   Atmospheric Layered Background System — Portfolio V2
-   Charcoal canvas + muted sage ambient lighting + oversized chessboard relief
-   + subtle editorial film grain
+   Atmospheric Layered Background & Hero Visuals — Royal Purple Edition
    ========================================================================== */
 
 .atmosphere-root {
@@ -13,113 +11,99 @@
   background-color: var(--charcoal);
 }
 
-/* Layer 1: Subtle Radial Studio Lighting (Muted Sage + Warm Ivory Whisper) */
+/* Layer 1: Subtle Royal Purple & Deep Violet Studio Ambient Lighting */
 .atmosphere-glow {
   position: absolute;
-  inset: -12%;
+  inset: -14%;
   background:
     radial-gradient(
-      52% 48% at 78% 22%,
-      rgba(166, 196, 154, 0.085) 0%,
-      rgba(166, 196, 154, 0.028) 42%,
+      48% 46% at 76% 20%,
+      rgba(124, 58, 237, 0.17) 0%,
+      rgba(91, 33, 182, 0.07) 42%,
       transparent 74%
     ),
     radial-gradient(
-      46% 42% at 14% 82%,
-      rgba(166, 196, 154, 0.05) 0%,
-      rgba(166, 196, 154, 0.015) 45%,
+      44% 40% at 14% 82%,
+      rgba(139, 92, 246, 0.11) 0%,
+      rgba(76, 29, 149, 0.04) 46%,
       transparent 76%
     ),
     radial-gradient(
-      38% 34% at 48% 12%,
-      rgba(234, 230, 218, 0.032) 0%,
-      transparent 70%
+      36% 32% at 48% 8%,
+      rgba(196, 181, 253, 0.05) 0%,
+      transparent 68%
     );
-  will-change: transform;
 }
 
-/* Layer 2: Oversized Low-Opacity Architectural Chessboard Relief */
-.atmosphere-board-layer {
-  position: absolute;
-  inset: -24%;
-  opacity: 0.55;
-  transform: rotate(-10deg) translate3d(0, 0, 0);
-  background-image:
-    linear-gradient(
-      45deg,
-      rgba(234, 230, 218, 0.026) 25%,
-      transparent 25%,
-      transparent 75%,
-      rgba(234, 230, 218, 0.026) 75%,
-      rgba(234, 230, 218, 0.026)
-    ),
-    linear-gradient(
-      45deg,
-      rgba(234, 230, 218, 0.026) 25%,
-      transparent 25%,
-      transparent 75%,
-      rgba(234, 230, 218, 0.026) 75%,
-      rgba(234, 230, 218, 0.026)
-    );
-  background-size: 224px 224px;
-  background-position: 0 0, 112px 112px;
-  mask-image: radial-gradient(
-    ellipse 76% 68% at 62% 38%,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.35) 54%,
-    transparent 84%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 76% 68% at 62% 38%,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.35) 54%,
-    transparent 84%
-  );
-}
-
-/* Secondary Subtle Architectural Coordinate Gridlines */
+/* Layer 2: Restrained Geometric Architectural Hairlines */
 .atmosphere-hairlines {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(234, 230, 218, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(234, 230, 218, 0.018) 1px, transparent 1px);
-  background-size: 160px 160px;
+    linear-gradient(to right, rgba(196, 181, 253, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 181, 253, 0.02) 1px, transparent 1px);
+  background-size: 168px 168px;
   mask-image: radial-gradient(
-    ellipse 72% 64% at 50% 42%,
-    rgba(0, 0, 0, 0.65) 0%,
+    ellipse 70% 62% at 50% 42%,
+    rgba(0, 0, 0, 0.55) 0%,
     transparent 82%
   );
   -webkit-mask-image: radial-gradient(
-    ellipse 72% 64% at 50% 42%,
-    rgba(0, 0, 0, 0.65) 0%,
+    ellipse 70% 62% at 50% 42%,
+    rgba(0, 0, 0, 0.55) 0%,
     transparent 82%
   );
 }
 
-/* Layer 3: Subtle Editorial Film Grain / Stone Tactility */
+/* Layer 3: Animated 3D WebGL Particle Canvas */
+.atmosphere-particles {
+  position: absolute;
+  inset: 0;
+  opacity: 0.92;
+}
+
+.atmosphere-particles canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Static Fallback when WebGL is unavailable or loading */
+.atmosphere-particles-fallback {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(196, 181, 253, 0.34), transparent),
+    radial-gradient(2px 2px at 78% 18%, rgba(167, 139, 250, 0.36), transparent),
+    radial-gradient(1.5px 1.5px at 62% 72%, rgba(243, 239, 230, 0.25), transparent),
+    radial-gradient(2px 2px at 26% 68%, rgba(139, 92, 246, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 86% 60%, rgba(196, 181, 253, 0.28), transparent),
+    radial-gradient(1.5px 1.5px at 42% 34%, rgba(243, 239, 230, 0.22), transparent);
+}
+
+/* Layer 4: Fine Editorial Film Grain */
 .atmosphere-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.04;
+  opacity: 0.032;
   mix-blend-mode: overlay;
   background-repeat: repeat;
   background-size: 220px 220px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
-/* Layer 4: Quiet Edge Vignette for Depth */
+/* Layer 5: Quiet Edge Vignette */
 .atmosphere-vignette {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 86% 80% at 50% 44%,
-    transparent 48%,
-    rgba(10, 11, 10, 0.56) 100%
+    ellipse 88% 82% at 50% 44%,
+    transparent 46%,
+    rgba(6, 5, 10, 0.64) 100%
   );
 }
 
-/* Ensure main content stacks cleanly above atmospheric backdrop */
+/* Stack main content above atmospheric backdrop */
 .app-shell > .site-header,
 .app-shell > .main-stage,
 .app-shell > .site-footer {
@@ -133,215 +117,422 @@
 }
 
 /* ==========================================================================
-   3D Chess Queen Hero Stage — Sculptural Studio Showcase
+   Hero Atmospheric 3D Queen Background & Portrait Stage (Home Page Only)
    ========================================================================== */
 
-.hero-queen-stage {
-  position: relative;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  background:
-    radial-gradient(
-      76% 68% at 54% 42%,
-      rgba(166, 196, 154, 0.1) 0%,
-      rgba(30, 32, 30, 0.52) 48%,
-      rgba(16, 17, 16, 0.92) 100%
-    );
-  box-shadow:
-    0 32px 84px rgba(0, 0, 0, 0.62),
-    inset 0 1px 0 rgba(234, 230, 218, 0.1),
-    inset 0 0 0 1px rgba(166, 196, 154, 0.06);
+.hero--with-queen {
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
 }
 
-/* Subtle architectural corner framing inside the 3D stage */
-.hero-queen-stage::before {
-  content: '';
+/* Large Atmospheric 3D Queen Layer Behind All Hero Content */
+.hero-queen-bg {
   position: absolute;
-  inset: 10px;
-  border: 1px solid rgba(234, 230, 218, 0.055);
-  border-radius: calc(var(--radius-md) - 4px);
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
-  z-index: 2;
+  overflow: hidden;
 }
 
-.hero-queen-stage__top {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1.25rem 1.4rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--muted-grey);
-}
-
-@media (max-width: 480px) {
-  .hero-queen-stage__top {
-    padding: 1rem 1.1rem 0;
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-  }
-}
-
-.hero-queen-stage__viewport {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 4.35;
-  min-height: 360px;
-  max-height: 500px;
-  display: grid;
-  place-items: center;
-  cursor: grab;
-}
-
-.hero-queen-stage__viewport:active {
-  cursor: grabbing;
-}
-
-/* Faint recessed pedestal grid glow behind the 3D canvas */
-.hero-queen-stage__halo {
+.hero-queen-bg__glow {
   position: absolute;
-  width: 68%;
-  aspect-ratio: 1 / 1;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(540px, 48vw);
+  height: 78%;
   border-radius: 50%;
   background: radial-gradient(
-    circle,
-    rgba(166, 196, 154, 0.14) 0%,
-    rgba(166, 196, 154, 0.04) 44%,
-    transparent 72%
+    circle at 50% 48%,
+    rgba(139, 92, 246, 0.24) 0%,
+    rgba(91, 33, 182, 0.1) 44%,
+    transparent 74%
   );
-  filter: blur(18px);
-  pointer-events: none;
-  z-index: 0;
+  filter: blur(42px);
 }
 
-.hero-queen-stage__ring {
+.hero-queen-bg__stage {
   position: absolute;
-  width: 72%;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  border: 1px solid rgba(166, 196, 154, 0.13);
-  box-shadow: inset 0 0 32px rgba(166, 196, 154, 0.04);
-  pointer-events: none;
-  z-index: 0;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(580px, 52vw);
+  height: 94%;
+  opacity: 0.9;
+  mask-image: radial-gradient(
+    ellipse 76% 82% at 50% 50%,
+    rgba(0, 0, 0, 1) 36%,
+    rgba(0, 0, 0, 0.8) 70%,
+    transparent 98%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 76% 82% at 50% 50%,
+    rgba(0, 0, 0, 1) 36%,
+    rgba(0, 0, 0, 0.8) 70%,
+    transparent 98%
+  );
 }
 
-.hero-queen-stage__canvas-wrap {
-  position: relative;
-  z-index: 1;
+.hero-queen-bg__canvas {
   width: 100%;
   height: 100%;
 }
 
-.hero-queen-stage__canvas-wrap canvas {
+.hero-queen-bg__canvas canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
 }
 
-/* Refined Fallback Silhouette (while lazy Three.js loads or if WebGL unavailable) */
-.hero-queen-fallback {
+.hero-visual-cluster {
   position: relative;
-  z-index: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  width: 100%;
-  height: 100%;
 }
 
-.hero-queen-fallback__silhouette {
-  width: 170px;
-  height: 240px;
-  filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.65))
-    drop-shadow(2px -2px 12px rgba(166, 196, 154, 0.22));
-  animation: queenFloatFallback 5.2s ease-in-out infinite;
+/* Cinematic Royal Purple Aura Behind Portrait */
+.hero-portrait-aura {
+  position: absolute;
+  inset: 6% 4% 8% 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 52% 40%,
+    rgba(139, 92, 246, 0.32) 0%,
+    rgba(91, 33, 182, 0.14) 48%,
+    transparent 74%
+  );
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 0;
 }
 
-@keyframes queenFloatFallback {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-.hero-queen-stage__footer {
+/* Primary Portrait Frame (Home Close-Up) */
+.hero-portrait-card {
   position: relative;
-  z-index: 3;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  background: linear-gradient(
+    160deg,
+    rgba(31, 28, 42, 0.86) 0%,
+    rgba(15, 14, 19, 0.92) 100%
+  );
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  box-shadow:
+    0 34px 86px rgba(4, 3, 9, 0.72),
+    0 0 42px rgba(124, 58, 237, 0.16),
+    inset 0 1px 0 rgba(243, 239, 230, 0.14);
+}
+
+.hero-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--radius-md) - 4px);
+  overflow: hidden;
+  background: #140f1d;
+  border: 1px solid rgba(196, 181, 253, 0.16);
+}
+
+/*
+ * Lossless precision framing of Academic Award Presentation Duo.png (1172×1342)
+ * Focuses exclusively on Husam (right side, wearing black) with x >= 57.7%
+ * so zero edge of the certificate or second person enters the portrait frame.
+ */
+.hero-portrait-img {
+  position: absolute;
+  width: 274%;
+  height: auto;
+  max-width: none;
+  left: -158%;
+  top: -17%;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  filter: contrast(1.03) saturate(1.02);
+}
+
+/* Subtle purple rim & bottom editorial fade integrating portrait into dark stage */
+.hero-portrait-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      90% 70% at 86% 14%,
+      rgba(167, 139, 250, 0.16) 0%,
+      transparent 52%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(15, 14, 19, 0.08) 0%,
+      transparent 35%,
+      rgba(15, 14, 19, 0.22) 72%,
+      rgba(12, 10, 18, 0.86) 100%
+    );
+  box-shadow: inset 0 0 0 1px rgba(196, 181, 253, 0.18);
+}
+
+.hero-portrait-caption {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.95rem;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hero-portrait-caption__name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ivory);
+  line-height: 1.2;
+}
+
+.hero-portrait-caption__meta {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lavender);
+  margin-top: 0.2rem;
+}
+
+/* About Page — Full Uncropped Academic Award Photograph */
+.about-award-card {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  background: linear-gradient(
+    160deg,
+    rgba(31, 28, 42, 0.88) 0%,
+    rgba(15, 14, 19, 0.95) 100%
+  );
+  border: 1px solid rgba(196, 181, 253, 0.24);
+  box-shadow:
+    0 32px 82px rgba(4, 3, 9, 0.7),
+    0 0 38px rgba(124, 58, 237, 0.16),
+    inset 0 1px 0 rgba(243, 239, 230, 0.14);
+}
+
+.about-award-card__aura {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(139, 92, 246, 0.22) 0%,
+    transparent 70%
+  );
+  filter: blur(34px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.about-award-card__media {
+  width: 100%;
+  border-radius: calc(var(--radius-md) - 4px);
+  overflow: hidden;
+  background: #140f1d;
+  border: 1px solid rgba(196, 181, 253, 0.16);
+}
+
+.about-award-card__img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.about-award-card__caption {
+  padding: 0.95rem 0.25rem 0.2rem;
+}
+
+.hero__focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* Featured Project Band on Home */
+.flagship-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  border: 1px solid var(--sage-border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    160deg,
+    rgba(28, 24, 39, 0.9) 0%,
+    rgba(16, 14, 22, 0.95) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 28px 72px rgba(4, 3, 8, 0.62),
+    inset 0 1px 0 rgba(196, 181, 253, 0.16);
+  overflow: hidden;
+}
+
+.flagship-card__visual {
+  position: relative;
+  min-height: 290px;
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(
+      76% 68% at 50% 44%,
+      rgba(124, 58, 237, 0.16) 0%,
+      rgba(11, 10, 15, 0.96) 76%
+    );
+  border-right: 1px solid var(--border-hairline);
+}
+
+.flagship-card__body {
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.05rem;
+}
+
+.terminal-preview {
+  border: 1px solid rgba(196, 181, 253, 0.18);
+  border-radius: var(--radius-sm);
+  background: rgba(9, 8, 13, 0.92);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.terminal-preview__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.4rem 1.3rem;
-  border-top: 1px solid var(--border-hairline);
-  background: linear-gradient(
-    180deg,
-    rgba(23, 24, 23, 0.28),
-    rgba(16, 17, 16, 0.72)
-  );
-}
-
-.hero-queen-stage__caption {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.04rem;
-  color: var(--ivory-soft);
-  line-height: 1.3;
-}
-
-.hero-queen-stage__board-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  white-space: nowrap;
-  flex-shrink: 0;
-  padding: 0.44rem 0.85rem;
-  border: 1px solid var(--sage-border);
-  border-radius: var(--radius-xs);
-  background: var(--sage-soft);
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background: rgba(23, 21, 31, 0.85);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sage);
-  transition: background var(--transition-fast), color var(--transition-fast),
-    border-color var(--transition-fast), transform var(--transition-fast);
+  font-size: 0.64rem;
+  color: var(--muted-grey);
 }
 
-.hero-queen-stage__board-btn:hover {
-  background: rgba(166, 196, 154, 0.22);
-  border-color: var(--sage);
-  color: var(--ivory);
-  transform: translateY(-1px);
+.terminal-preview__dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.terminal-preview__dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(196, 181, 253, 0.25);
+}
+
+.terminal-preview__dots span:first-child {
+  background: var(--purple-lilac);
+}
+
+.terminal-preview__lines {
+  padding: 1rem 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.75;
+  color: var(--ivory-soft);
+}
+
+.terminal-preview__prompt {
+  color: var(--lavender);
+}
+
+.terminal-preview__muted {
+  color: var(--muted-grey);
+}
+
+/* Award Photo Feature on Achievements Page */
+.award-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+  border: 1px solid var(--sage-border);
+  border-radius: var(--radius-md);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  background: linear-gradient(
+    160deg,
+    rgba(27, 24, 38, 0.9) 0%,
+    rgba(15, 14, 20, 0.95) 100%
+  );
+  box-shadow:
+    0 28px 72px rgba(4, 3, 8, 0.64),
+    inset 0 1px 0 rgba(196, 181, 253, 0.16);
+}
+
+.award-feature__photo-wrap {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid rgba(196, 181, 253, 0.24);
+  box-shadow: 0 20px 48px rgba(4, 3, 8, 0.65);
+  background: #140f1d;
+}
+
+.award-feature__photo {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 @media (max-width: 960px) {
-  .hero-queen-stage {
-    max-width: 440px;
-    width: 100%;
+  .hero-visual-cluster {
     margin-inline: auto;
+    width: 100%;
+    max-width: 430px;
   }
-  .hero-queen-stage__viewport {
-    min-height: 320px;
-    max-height: 410px;
+  .hero-queen-bg__stage {
+    left: 50%;
+    top: 44%;
+    transform: translate(-50%, -50%);
+    width: min(560px, 88vw);
+    height: 78%;
+    opacity: 0.56;
+  }
+  .flagship-card,
+  .award-feature {
+    grid-template-columns: 1fr;
+  }
+  .flagship-card__visual {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-hairline);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-queen-fallback__silhouette {
-    animation: none;
+@media (max-width: 767px) {
+  .hero-queen-bg__stage {
+    left: 50%;
+    top: 34%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    height: 360px;
+    opacity: 0.44;
+  }
+  .hero-queen-bg__glow {
+    width: 280px;
+    height: 280px;
+    left: 50%;
+    top: 34%;
+    transform: translate(-50%, -50%);
   }
 }

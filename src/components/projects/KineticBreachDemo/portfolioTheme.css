@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Scoped Portfolio Integration Theme for KINETIC BREACH Mini Demo
+   Strictly scoped under `.kb-demo.kb-demo-portfolio-theme` so it never leaks
+   into any other portfolio section.
+   ========================================================================== */
+
+.kb-demo.kb-demo-portfolio-theme {
+  --kb-bg: #0c0b12;
+  --kb-surface: #14121e;
+  --kb-surface-elevated: #1c1829;
+  --kb-surface-hover: #252036;
+  --kb-terminal-bg: #09080f;
+
+  --kb-border: rgba(243, 239, 230, 0.12);
+  --kb-border-accent: rgba(167, 139, 250, 0.42);
+  --kb-border-cyan: rgba(103, 232, 249, 0.36);
+
+  --kb-purple: #a78bfa;
+  --kb-purple-strong: #7c3aed;
+  --kb-purple-soft: rgba(139, 92, 246, 0.16);
+  --kb-cyan: #67e8f9;
+  --kb-cyan-soft: rgba(103, 232, 249, 0.12);
+
+  --kb-text: #f3efe6;
+  --kb-text-secondary: #d7d2c8;
+  --kb-text-muted: #9e98ac;
+  --kb-text-dim: #736d82;
+
+  --kb-font-sans: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  --kb-font-display: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  --kb-font-mono: var(--font-mono, 'JetBrains Mono', monospace);
+
+  max-width: 100%;
+  overflow-x: hidden;
+  border: 1px solid rgba(196, 181, 253, 0.24);
+  border-radius: var(--radius-md, 10px);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(124, 58, 237, 0.16), transparent 40%),
+    radial-gradient(circle at 90% 100%, rgba(167, 139, 250, 0.09), transparent 38%),
+    var(--kb-bg);
+  box-shadow:
+    0 28px 72px rgba(4, 3, 9, 0.65),
+    0 0 36px rgba(124, 58, 237, 0.12),
+    inset 0 1px 0 rgba(243, 239, 230, 0.12);
+}
+
+.kb-demo.kb-demo-portfolio-theme .kb-demo-main {
+  max-width: 100%;
+  padding: 16px 18px 18px;
+}
+
+.kb-demo.kb-demo-portfolio-theme .kb-demo-left {
+  min-height: 520px;
+}
+
+/* Prevent horizontal overflow on narrow mobile viewports */
+@media (max-width: 640px) {
+  .kb-demo.kb-demo-portfolio-theme .kb-demo-main {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .kb-demo.kb-demo-portfolio-theme .kb-demo-left {
+    min-height: 430px;
+  }
+}

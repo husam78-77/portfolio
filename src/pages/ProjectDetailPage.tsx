@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Layers } from 'lucide-react';
 import { getProjectBySlug, PROJECTS } from '../data/projectsData';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
@@ -17,8 +17,11 @@ export function ProjectDetailPage() {
             <span className="eyebrow" style={{ marginBottom: '1rem' }}>
               Project Not Found
             </span>
-            <h1 className="serif-title" style={{ fontSize: 'var(--text-3xl)', marginBottom: '1rem' }}>
-              This Square Is Empty
+            <h1
+              className="serif-title"
+              style={{ fontSize: 'var(--text-3xl)', marginBottom: '1rem' }}
+            >
+              Case Study Unavailable
             </h1>
             <p className="body-copy" style={{ marginBottom: '2rem' }}>
               The requested project case study could not be located. Return to
@@ -51,11 +54,8 @@ export function ProjectDetailPage() {
             </Link>
 
             <span className="page-header__badge">
-              <span className="page-header__badge-glyph" aria-hidden="true">
-                {project.chessGlyph}
-              </span>
               <span>
-                {project.coordinate} · {project.category}
+                {project.indexLabel} · {project.category}
               </span>
             </span>
           </div>
@@ -66,7 +66,7 @@ export function ProjectDetailPage() {
               fontSize: '0.74rem',
               letterSpacing: '0.14em',
               textTransform: 'uppercase',
-              color: 'var(--sage)',
+              color: 'var(--lavender)',
               marginBottom: '0.65rem',
             }}
           >
@@ -78,7 +78,7 @@ export function ProjectDetailPage() {
         </div>
       </section>
 
-      {/* Hero Visual Placeholder */}
+      {/* Architectural Visual Header */}
       <section className="page-section page-section--tight">
         <div className="container">
           <Reveal>
@@ -167,54 +167,44 @@ export function ProjectDetailPage() {
 
               <Reveal>
                 <div>
-                  <span className="eyebrow">04 · Screenshots</span>
+                  <span className="eyebrow">04 · System Architecture</span>
                   <h2
                     className="serif-heading"
                     style={{
                       fontSize: 'var(--text-2xl)',
                       marginTop: '0.55rem',
-                      marginBottom: '0.6rem',
+                      marginBottom: '1.25rem',
                     }}
                   >
-                    Visual Previews &amp; Screenshots
+                    Technical Layers
                   </h2>
-                  <p className="muted-note" style={{ marginBottom: '1.4rem' }}>
-                    {project.slug === 'crown-and-tribute'
-                      ? 'Dedicated gameplay and scene screenshot placeholders ready for captured Godot screenshots.'
-                      : 'Editable screenshot frames ready for application captures placed in your public/images directory.'}
-                  </p>
 
-                  <div className="screenshots-grid">
-                    {project.screenshotSlots.map((slot) => (
-                      <figure key={slot.id} className="screenshot-slot">
-                        <ImageIcon
-                          size={22}
-                          strokeWidth={1.5}
-                          style={{ color: 'var(--sage)' }}
-                        />
-                        <span className="tag tag--editable">
-                          Screenshot Placeholder
-                        </span>
-                        <figcaption
-                          className="serif-heading"
-                          style={{ fontSize: '1.1rem', marginTop: '0.25rem' }}
-                        >
-                          {slot.label}
-                        </figcaption>
-                        <p className="muted-note" style={{ fontSize: '0.8rem' }}>
-                          {slot.caption}
-                        </p>
-                        <code
+                  <div className="skills-grid">
+                    {project.architecture.map((block, idx) => (
+                      <article key={block.layer} className="editorial-card">
+                        <div
                           style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.68rem',
-                            color: 'var(--ivory-muted)',
-                            marginTop: '0.25rem',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            marginBottom: '0.75rem',
                           }}
                         >
-                          {slot.suggestedFile}
-                        </code>
-                      </figure>
+                          <span className="tag tag--sage">Layer 0{idx + 1}</span>
+                          <Layers
+                            size={16}
+                            style={{ color: 'var(--lavender)' }}
+                            aria-hidden="true"
+                          />
+                        </div>
+                        <h3
+                          className="serif-heading"
+                          style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}
+                        >
+                          {block.layer}
+                        </h3>
+                        <p className="body-copy">{block.summary}</p>
+                      </article>
                     ))}
                   </div>
                 </div>
@@ -252,26 +242,31 @@ export function ProjectDetailPage() {
                 </div>
               </div>
 
-              <div className="placeholder-panel">
-                <div className="placeholder-panel__header">
-                  <span className="eyebrow">External Links</span>
-                  <span className="tag tag--editable">Editable</span>
-                </div>
+              <div className="editorial-card">
+                <span className="eyebrow">Key Highlights</span>
+                <h3
+                  className="serif-heading"
+                  style={{
+                    fontSize: '1.3rem',
+                    marginTop: '0.55rem',
+                    marginBottom: '0.95rem',
+                  }}
+                >
+                  Architectural Scope
+                </h3>
+                <ul className="detail-list" style={{ marginBottom: '1.35rem' }}>
+                  {project.previewHighlights.map((item) => (
+                    <li key={item} className="detail-list__item">
+                      <span className="detail-list__marker">—</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                  <div>
-                    <p className="meta-datum__label">Source Repository</p>
-                    <p className="meta-datum__value--placeholder">
-                      {project.links.repositoryPlaceholder}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="meta-datum__label">Demo / Media</p>
-                    <p className="meta-datum__value--placeholder">
-                      {project.links.demoPlaceholder}
-                    </p>
-                  </div>
-                </div>
+                <Link to="/contact" className="btn btn--secondary" style={{ width: '100%' }}>
+                  <span>Request Walkthrough</span>
+                  <ArrowUpRight size={14} />
+                </Link>
               </div>
             </aside>
           </div>

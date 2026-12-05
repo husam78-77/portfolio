@@ -1,0 +1,123 @@
+/**
+ * layout.css
+ * Self-contained layout and scrollbars scoped strictly inside `.kb-demo`.
+ */
+
+.kb-demo-shell {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(147, 51, 234, 0.12), transparent 38%),
+    radial-gradient(circle at 88% 100%, rgba(34, 211, 238, 0.08), transparent 36%),
+    var(--kb-bg);
+}
+
+.kb-demo-shell--embedded {
+  min-height: 680px;
+  height: 100%;
+  border: 1px solid var(--kb-border);
+  border-radius: var(--kb-radius-lg);
+  overflow: hidden;
+}
+
+.kb-demo-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+  gap: 16px;
+  padding: 16px 20px 20px;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.kb-demo-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 540px;
+}
+
+.kb-demo-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.kb-demo-brief {
+  background: var(--kb-surface);
+  border: 1px solid var(--kb-border);
+  border-left: 3px solid var(--kb-purple);
+  border-radius: var(--kb-radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kb-demo-brief__label {
+  font-family: var(--kb-font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kb-purple);
+}
+
+.kb-demo-brief__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--kb-text-secondary);
+}
+
+.kb-demo-brief__hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--kb-text-muted);
+}
+
+.kb-demo-brief__hint code {
+  font-family: var(--kb-font-mono);
+  font-size: 11.5px;
+  color: var(--kb-cyan);
+  background: rgba(34, 211, 238, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* Scoped scrollbars */
+.kb-demo ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.kb-demo ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kb-demo ::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.35);
+  border-radius: 999px;
+}
+
+.kb-demo ::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.6);
+}
+
+@media (max-width: 1024px) {
+  .kb-demo-main {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .kb-demo-left {
+    min-height: 460px;
+  }
+}

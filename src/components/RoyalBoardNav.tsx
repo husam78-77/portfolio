@@ -6,7 +6,7 @@ import {
   BOARD_FILES,
   BOARD_RANKS,
   ROYAL_BOARD_SQUARES,
-  type BoardSquare,
+  type ActiveBoardSquare,
 } from '../data/navigationData';
 
 interface RoyalBoardNavProps {
@@ -17,12 +17,12 @@ interface RoyalBoardNavProps {
 
 const MINI_DOTS = [
   'dark',
-  'light',
+  'empty',
   'dark',
   'light',
   'center',
   'light',
-  'dark',
+  'empty',
   'light',
   'dark',
 ] as const;
@@ -42,7 +42,8 @@ export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
       const isTyping =
         target?.tagName === 'INPUT' ||
         target?.tagName === 'TEXTAREA' ||
-        target?.isContentEditable;
+        target?.isContentEditable ||
+        Boolean(target?.closest('.xterm, .kb-demo'));
 
       if (!isTyping && (event.key === 'b' || event.key === 'B')) {
         if (isOpen) {
@@ -66,7 +67,7 @@ export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
     };
   }, [isOpen]);
 
-  const isSquareActive = (square: BoardSquare): boolean => {
+  const isSquareActive = (square: ActiveBoardSquare): boolean => {
     if (square.path === '/') {
       return location.pathname === '/';
     }
@@ -76,7 +77,7 @@ export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
     return location.pathname === square.path;
   };
 
-  const handleSelectSquare = (square: BoardSquare) => {
+  const handleSelectSquare = (square: ActiveBoardSquare) => {
     navigate(square.path);
     onClose();
   };
@@ -106,7 +107,9 @@ export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
                   ? 'royal-side-trigger__dot--light'
                   : variant === 'center'
                     ? 'royal-side-trigger__dot--center'
-                    : ''
+                    : variant === 'empty'
+                      ? 'royal-side-trigger__dot--empty'
+                      : ''
               }`}
             />
           ))}
@@ -170,6 +173,24 @@ export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
                     aria-label="Portfolio pages"
                   >
                     {ROYAL_BOARD_SQUARES.map((square, index) => {
+                      if (square.isEmpty) {
+                        const emptyClasses = [
+                          'royal-square',
+                          'royal-square--empty',
+                          square.tone === 'dark'
+                            ? 'royal-square--dark'
+                            : 'royal-square--light',
+                        ].join(' ');
+
+                        return (
+                          <div
+                            key={square.id}
+                            className={emptyClasses}
+                            aria-hidden="true"
+                          />
+                        );
+                      }
+
                       const active = isSquareActive(square);
                       const classes = [
                         'royal-square',
@@ -230,7 +251,7 @@ export function RoyalBoardNav({ isOpen, onOpen, onClose }: RoyalBoardNavProps) {
               </div>
 
               <div className="royal-dialog__footer">
-                <span>Select any square to move · Queen (e4) returns Home</span>
+                <span>Select any square to navigate · Queen (e4) returns Home</span>
                 <span>
                   <span className="royal-dialog__hint-key">B</span> toggle ·{' '}
                   <span className="royal-dialog__hint-key">ESC</span> close

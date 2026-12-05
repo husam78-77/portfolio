@@ -8,7 +8,7 @@ import {
 } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { IDENTITY } from '../data/portfolioData';
-import { getSquareForPath, ROYAL_BOARD_SQUARES } from '../data/navigationData';
+import { getSquareForPath, NAVIGABLE_SQUARES } from '../data/navigationData';
 import { AtmosphericBackdrop } from './AtmosphericBackdrop';
 import { RoyalBoardNav } from './RoyalBoardNav';
 
@@ -31,7 +31,7 @@ export function useRoyalBoard() {
 export function Layout({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const activeSquare = getSquareForPath(location.pathname);
+  const activeSection = getSquareForPath(location.pathname);
 
   const openBoard = useCallback(() => setIsOpen(true), []);
   const closeBoard = useCallback(() => setIsOpen(false), []);
@@ -57,11 +57,11 @@ export function Layout({ children }: { children: ReactNode }) {
             </Link>
 
             <div className="header-meta">
-              <div className="header-coordinate" aria-label="Current board position">
+              <div className="header-coordinate" aria-label="Current section">
                 <span className="header-coordinate__square">
-                  {activeSquare.coordinate}
+                  {activeSection.coordinate}
                 </span>
-                <span>{activeSquare.label}</span>
+                <span>{activeSection.label}</span>
               </div>
 
               <button
@@ -94,7 +94,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </div>
 
               <nav aria-label="Footer navigation" className="site-footer__links">
-                {ROYAL_BOARD_SQUARES.map((square) => (
+                {NAVIGABLE_SQUARES.map((square) => (
                   <Link
                     key={square.id}
                     to={square.path}
@@ -114,14 +114,16 @@ export function Layout({ children }: { children: ReactNode }) {
                   <span className="chess-glyph" aria-hidden="true">
                     ♕&#xFE0E;
                   </span>
-                  <span>Open Board</span>
+                  <span>Royal Board</span>
                 </button>
               </div>
             </div>
 
             <div className="site-footer__bottom">
-              <span>PORTFOLIO EDITION II · CHESS &amp; SOFTWARE CRAFT</span>
-              <span>{IDENTITY.headline}</span>
+              <span>HUSAM HARPAH · SOFTWARE DEVELOPER · UTeM</span>
+              <span>
+                {IDENTITY.headline} · 3D Queen by Amine Hosseini (CC-BY-4.0)
+              </span>
             </div>
           </div>
         </footer>

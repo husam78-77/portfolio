@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, GraduationCap } from 'lucide-react';
+import awardDuoPhoto from '../assets/Academic Award Presentation Duo.png';
 import {
   ABOUT_CONTENT,
+  ACADEMIC_BACKGROUND,
+  DEVELOPMENT_PHILOSOPHY,
   IDENTITY,
-  PERSONAL_QUALITIES,
 } from '../data/portfolioData';
 import { PageTransition } from '../components/PageTransition';
 import { PageHeader } from '../components/PageHeader';
@@ -14,25 +16,23 @@ export function AboutPage() {
     <PageTransition>
       <PageHeader
         eyebrow="About"
-        title="Mindset, Background & Direction"
+        title="Biography, Academic Foundation & Craft"
         subtitle={ABOUT_CONTENT.lead}
-        glyph="♔&#xFE0E;"
-        coordinate="d5"
-        pieceName="King"
+        badgeLabel="d5 · Developer Profile"
       />
 
-      {/* Introduction & Portrait Frame */}
+      {/* Biography & Real Portrait */}
       <section className="page-section">
         <div className="container">
           <div className="editorial-two-col">
             <Reveal>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}>
-                <span className="eyebrow">Personal &amp; Professional Profile</span>
+                <span className="eyebrow">Professional Biography</span>
                 <h2
                   className="serif-heading"
                   style={{ fontSize: 'var(--text-2xl)' }}
                 >
-                  Deliberate Engineering Meets Creative Problem Solving
+                  Deliberate Architecture Meets Practical Software Engineering
                 </h2>
 
                 {ABOUT_CONTENT.paragraphs.map((paragraph, idx) => (
@@ -41,62 +41,123 @@ export function AboutPage() {
                   </p>
                 ))}
 
-                <div className="placeholder-panel" style={{ marginTop: '0.5rem' }}>
-                  <div className="placeholder-panel__header">
-                    <span className="tag tag--editable">Editable Personal Note</span>
-                  </div>
-                  <p className="body-copy" style={{ color: 'var(--ivory-muted)' }}>
-                    {ABOUT_CONTENT.editablePersonalNote}
-                  </p>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '0.85rem',
+                    marginTop: '0.5rem',
+                  }}
+                >
+                  <Link to="/projects" className="btn btn--primary">
+                    <span>Explore Projects</span>
+                    <ArrowUpRight size={15} />
+                  </Link>
+                  <Link to="/achievements" className="btn btn--secondary">
+                    <span>View Achievements</span>
+                  </Link>
                 </div>
               </div>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <aside className="portrait-frame">
-                <div className="portrait-frame__canvas">
-                  <span
-                    className="chess-glyph"
-                    style={{ fontSize: '2.2rem', color: 'var(--sage)' }}
-                    aria-hidden="true"
+              <figure className="about-award-card">
+                <div className="about-award-card__aura" aria-hidden="true" />
+                <div className="about-award-card__media">
+                  <img
+                    src={awardDuoPhoto}
+                    alt="Husam Abdulatef Ahmed Yousef Harpah receiving an academic award certificate alongside an academic representative at Universiti Teknikal Malaysia Melaka (UTeM)"
+                    className="about-award-card__img"
+                    loading="eager"
+                  />
+                </div>
+                <figcaption className="about-award-card__caption">
+                  <p className="hero-portrait-caption__name">
+                    {IDENTITY.fullName}
+                  </p>
+                  <p className="hero-portrait-caption__meta">
+                    Academic Award Presentation · {IDENTITY.university}
+                  </p>
+                </figcaption>
+              </figure>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <hr className="section-divider" />
+
+      {/* Academic Background (integrated cleanly into About) */}
+      <section className="page-section">
+        <div className="container">
+          <Reveal>
+            <div className="editorial-card">
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '1rem',
+                  marginBottom: '1.25rem',
+                }}
+              >
+                <div>
+                  <span className="eyebrow">Academic Background</span>
+                  <h2
+                    className="serif-heading"
+                    style={{
+                      fontSize: 'var(--text-2xl)',
+                      marginTop: '0.55rem',
+                    }}
                   >
-                    ♔&#xFE0E;
-                  </span>
-                  <span className="portrait-frame__monogram">
-                    {IDENTITY.monogram}
-                  </span>
-                  <span className="tag tag--editable">
-                    Portrait Image Placeholder
-                  </span>
-                  <p className="muted-note" style={{ maxWidth: '28ch' }}>
-                    Replace with a professional portrait placed at{' '}
-                    <code style={{ fontFamily: 'var(--font-mono)', color: 'var(--ivory-soft)' }}>
-                      public/images/portrait.jpg
-                    </code>
+                    {ACADEMIC_BACKGROUND.institution}
+                  </h2>
+                  <p
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.78rem',
+                      letterSpacing: '0.1em',
+                      textTransform: 'uppercase',
+                      color: 'var(--lavender)',
+                      marginTop: '0.35rem',
+                    }}
+                  >
+                    {ACADEMIC_BACKGROUND.program} · {ACADEMIC_BACKGROUND.location}
                   </p>
                 </div>
 
-                <div
+                <span
+                  aria-hidden="true"
                   style={{
-                    paddingTop: '1rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.45rem',
+                    width: '44px',
+                    height: '44px',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--sage-border)',
+                    background: 'var(--sage-soft)',
+                    color: 'var(--lavender)',
+                    display: 'grid',
+                    placeItems: 'center',
+                    flexShrink: 0,
                   }}
                 >
-                  <p
-                    className="serif-heading"
-                    style={{ fontSize: '1.15rem' }}
-                  >
-                    {IDENTITY.fullName}
-                  </p>
-                  <p className="muted-note">
-                    {IDENTITY.title} · {IDENTITY.university}
-                  </p>
-                </div>
-              </aside>
-            </Reveal>
-          </div>
+                  <GraduationCap size={20} strokeWidth={1.7} />
+                </span>
+              </div>
+
+              <p className="body-copy" style={{ marginBottom: '1.5rem', maxWidth: '72ch' }}>
+                {ACADEMIC_BACKGROUND.summary}
+              </p>
+
+              <div className="skill-list" aria-label="Core software development coursework">
+                {ACADEMIC_BACKGROUND.coursework.map((course) => (
+                  <span key={course} className="skill-item">
+                    {course}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -108,9 +169,9 @@ export function AboutPage() {
           <Reveal>
             <div className="section-head">
               <div>
-                <span className="eyebrow">Technical Curiosity</span>
+                <span className="eyebrow">Technical Focus</span>
                 <h2 className="serif-heading section-head__title">
-                  Interests in Software Development &amp; Technology
+                  Interests in Software Development
                 </h2>
               </div>
             </div>
@@ -119,13 +180,16 @@ export function AboutPage() {
           <div className="skills-grid">
             {ABOUT_CONTENT.interests.map((interest, idx) => (
               <Reveal key={interest.title} delay={idx * 0.06}>
-                <article className="editorial-card" style={{ height: '100%' }}>
+                <article
+                  className="editorial-card editorial-card--interactive"
+                  style={{ height: '100%' }}
+                >
                   <p
                     style={{
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.7rem',
                       letterSpacing: '0.14em',
-                      color: 'var(--sage)',
+                      color: 'var(--lavender)',
                       marginBottom: '0.65rem',
                     }}
                   >
@@ -147,13 +211,13 @@ export function AboutPage() {
 
       <hr className="section-divider" />
 
-      {/* Qualities Snapshot & Career Aspirations */}
+      {/* Development Philosophy & Career Direction */}
       <section className="page-section">
         <div className="container">
           <div className="editorial-two-col">
             <Reveal>
               <div>
-                <span className="eyebrow">Career Direction</span>
+                <span className="eyebrow">Development Philosophy</span>
                 <h2
                   className="serif-heading"
                   style={{
@@ -162,13 +226,18 @@ export function AboutPage() {
                     marginBottom: '1.4rem',
                   }}
                 >
-                  Career Interests &amp; Aspirations
+                  Principles That Guide My Work
                 </h2>
                 <ul className="detail-list">
-                  {ABOUT_CONTENT.aspirations.map((item, idx) => (
-                    <li key={idx} className="detail-list__item">
-                      <span className="detail-list__marker">0{idx + 1}</span>
-                      <span>{item}</span>
+                  {DEVELOPMENT_PHILOSOPHY.map((item) => (
+                    <li key={item.number} className="detail-list__item">
+                      <span className="detail-list__marker">{item.number}</span>
+                      <span>
+                        <strong style={{ color: 'var(--ivory)', fontWeight: 600 }}>
+                          {item.title}:
+                        </strong>{' '}
+                        {item.detail}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -177,34 +246,25 @@ export function AboutPage() {
 
             <Reveal delay={0.1}>
               <div className="editorial-card">
-                <div
+                <span className="eyebrow">Career Aspirations</span>
+                <h3
+                  className="serif-heading"
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
+                    fontSize: '1.5rem',
+                    marginTop: '0.55rem',
                     marginBottom: '1.15rem',
                   }}
                 >
-                  <span className="eyebrow">Core Qualities</span>
-                  <Link to="/qualities" className="btn btn--ghost">
-                    <span>Explore All</span>
-                    <ArrowUpRight size={14} />
-                  </Link>
-                </div>
-
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
-                  {PERSONAL_QUALITIES.map((quality) => (
-                    <span key={quality.number} className="skill-item">
-                      {quality.title}
-                    </span>
+                  Where I Am Headed
+                </h3>
+                <ul className="detail-list">
+                  {ABOUT_CONTENT.aspirations.map((item, idx) => (
+                    <li key={idx} className="detail-list__item">
+                      <span className="detail-list__marker">—</span>
+                      <span>{item}</span>
+                    </li>
                   ))}
-                </div>
-
-                <p className="muted-note" style={{ marginTop: '1.25rem' }}>
-                  Each quality reflects the discipline I bring into academic
-                  engineering teams, individual system builds, and upcoming
-                  industry roles.
-                </p>
+                </ul>
               </div>
             </Reveal>
           </div>

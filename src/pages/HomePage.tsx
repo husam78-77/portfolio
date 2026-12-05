@@ -1,23 +1,39 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Database,
+  Layers,
+  Terminal,
+} from 'lucide-react';
 import { HOME_PILLARS, IDENTITY } from '../data/portfolioData';
 import { PROJECTS } from '../data/projectsData';
 import { PageTransition } from '../components/PageTransition';
 import { Reveal } from '../components/Reveal';
-import { ProjectVisualPlaceholder } from '../components/ProjectVisualPlaceholder';
-import { HeroQueenStage } from '../components/HeroQueenStage';
+import { HeroPortraitStage } from '../components/HeroPortraitStage';
+import { HeroQueenBackdrop } from '../components/HeroQueenBackdrop';
 import { useRoyalBoard } from '../components/Layout';
+
+const PILLAR_ICONS = [Layers, Database, Terminal] as const;
+
+const HERO_FOCUS_AREAS = [
+  'Full-Stack Applications',
+  'Backend APIs',
+  'PostgreSQL & MySQL',
+  'System Development',
+];
 
 export function HomePage() {
   const { openBoard } = useRoyalBoard();
-  const featuredProjects = PROJECTS.filter((p) => p.featured);
+  const flagship = PROJECTS[0];
 
   return (
     <PageTransition>
-      {/* Hero Section */}
-      <section className="hero">
-        <div className="container">
+      {/* Hero Section — Identity First + Real Portrait + Atmospheric 3D Queen Background */}
+      <section className="hero hero--with-queen">
+        <HeroQueenBackdrop />
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero__grid">
             <div>
               <motion.div
@@ -26,8 +42,7 @@ export function HomePage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className="eyebrow">Portfolio · Edition II</span>
-                <span className="hero__uni-pill">{IDENTITY.university}</span>
+                <span className="eyebrow">Software Developer · UTeM</span>
               </motion.div>
 
               <motion.h1
@@ -57,7 +72,7 @@ export function HomePage() {
               >
                 <p className="hero__name">{IDENTITY.fullName}</p>
                 <p className="hero__role">
-                  {IDENTITY.title} · {IDENTITY.program}
+                  {IDENTITY.university}
                 </p>
               </motion.div>
 
@@ -91,82 +106,38 @@ export function HomePage() {
                 <Link to="/contact" className="btn btn--secondary">
                   <span>Contact Me</span>
                 </Link>
-                <button
-                  type="button"
-                  className="btn btn--ghost"
-                  onClick={openBoard}
-                >
-                  <span className="chess-glyph" aria-hidden="true">
-                    ♕&#xFE0E;
+              </motion.div>
+
+              <motion.div
+                className="hero__focus-tags"
+                aria-label="Core focus areas"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.36 }}
+              >
+                {HERO_FOCUS_AREAS.map((area) => (
+                  <span key={area} className="tag">
+                    {area}
                   </span>
-                  <span>The Royal Board</span>
-                </button>
+                ))}
               </motion.div>
             </div>
 
-            {/* 3D Black Marble Chess Queen Centerpiece */}
-            <HeroQueenStage onOpenBoard={openBoard} />
+            {/* Right Column: Preserved Cinematic Hero Portrait */}
+            <HeroPortraitStage />
           </div>
         </div>
       </section>
 
-      {/* Strategic Pillars */}
+      {/* Featured Project Preview — KINETIC BREACH */}
       <section className="page-section">
         <div className="container">
           <Reveal>
             <div className="section-head">
               <div>
-                <span className="eyebrow">Engineering Philosophy</span>
+                <span className="eyebrow">Featured Project · Final-Year System</span>
                 <h2 className="serif-heading section-head__title">
-                  Structure Behind Every Line of Code
-                </h2>
-              </div>
-              <Link to="/about" className="btn btn--ghost">
-                <span>Read Full Profile</span>
-                <ArrowUpRight size={15} />
-              </Link>
-            </div>
-          </Reveal>
-
-          <div className="pillars-grid">
-            {HOME_PILLARS.map((pillar, index) => (
-              <Reveal key={pillar.index} delay={index * 0.08}>
-                <article
-                  className="editorial-card editorial-card--interactive"
-                  style={{ height: '100%' }}
-                >
-                  <div className="pillar-card__index">
-                    <span>{pillar.index}</span>
-                    <span
-                      className="chess-glyph"
-                      style={{ fontSize: '1.35rem', color: 'var(--ivory)' }}
-                      aria-hidden="true"
-                    >
-                      {pillar.glyph}
-                    </span>
-                  </div>
-                  <h3 className="serif-heading pillar-card__title">
-                    {pillar.title}
-                  </h3>
-                  <p className="body-copy">{pillar.description}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <hr className="section-divider" />
-
-      {/* Featured Projects */}
-      <section className="page-section">
-        <div className="container">
-          <Reveal>
-            <div className="section-head">
-              <div>
-                <span className="eyebrow">Selected Works</span>
-                <h2 className="serif-heading section-head__title">
-                  Featured Projects
+                  Flagship Software Build
                 </h2>
               </div>
               <Link to="/projects" className="btn btn--secondary">
@@ -174,51 +145,181 @@ export function HomePage() {
                 <ArrowRight size={15} />
               </Link>
             </div>
-          </Reveal>
 
-          <div className="projects-grid">
-            {featuredProjects.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 0.08}>
-                <article className="project-card" style={{ height: '100%' }}>
-                  <ProjectVisualPlaceholder project={project} />
-                  <div className="project-card__body">
-                    <span className="project-card__context">
-                      {project.context}
+            <article className="flagship-card">
+              <div className="flagship-card__visual">
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.75rem',
+                    marginBottom: '1.25rem',
+                  }}
+                >
+                  <span className="tag tag--sage">{flagship.category}</span>
+                  <span className="tag">f5 · 01</span>
+                </div>
+
+                {/* Authentic Architectural Terminal Preview */}
+                <div className="terminal-preview" aria-label="KINETIC BREACH terminal architecture overview">
+                  <div className="terminal-preview__bar">
+                    <span className="terminal-preview__dots" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
                     </span>
-                    <h3 className="serif-heading project-card__title">
-                      {project.title}
-                    </h3>
-                    <p className="body-copy project-card__desc">
-                      {project.shortDescription}
-                    </p>
-                    <div className="project-card__tags">
-                      {project.technologies.map((tech) => (
-                        <span key={tech} className="tag">
-                          {tech}
-                        </span>
-                      ))}
+                    <span>xterm.js · investigation-session</span>
+                  </div>
+                  <div className="terminal-preview__lines">
+                    <div>
+                      <span className="terminal-preview__prompt">$</span>{' '}
+                      inspect --source /var/log/auth.log --filter anomalies
                     </div>
-                    <div className="project-card__footer">
-                      <span className="muted-note">{project.subtitle}</span>
-                      <Link
-                        to={`/projects/${project.slug}`}
-                        className="btn btn--ghost"
-                      >
-                        <span>View Details</span>
-                        <ArrowUpRight size={15} />
-                      </Link>
+                    <div className="terminal-preview__muted">
+                      [session] PostgreSQL scenario state synchronized
+                    </div>
+                    <div className="terminal-preview__muted">
+                      [api] Express investigation handler active
+                    </div>
+                    <div>
+                      <span className="terminal-preview__prompt">&gt;</span>{' '}
+                      Gamified log &amp; system investigation workspace ready
                     </div>
                   </div>
-                </article>
-              </Reveal>
-            ))}
+                </div>
+
+                <div
+                  style={{
+                    marginTop: '1.15rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.68rem',
+                    color: 'var(--muted-grey)',
+                  }}
+                >
+                  <span>{flagship.context}</span>
+                  <span>Accepted Research Publication</span>
+                </div>
+              </div>
+
+              <div className="flagship-card__body">
+                <div>
+                  <span className="project-card__context">
+                    Final-Year Project · UTeM
+                  </span>
+                  <h3
+                    className="serif-heading"
+                    style={{
+                      fontSize: 'clamp(1.75rem, 2.8vw, 2.35rem)',
+                      marginBottom: '0.4rem',
+                    }}
+                  >
+                    {flagship.title}
+                  </h3>
+                  <p
+                    style={{
+                      color: 'var(--lavender)',
+                      fontSize: '0.94rem',
+                      fontWeight: 500,
+                    }}
+                  >
+                    {flagship.subtitle}
+                  </p>
+                </div>
+
+                <p className="body-copy">{flagship.shortDescription}</p>
+
+                <div className="project-card__tags" style={{ marginBottom: '0.4rem' }}>
+                  {flagship.technologies.map((tech) => (
+                    <span key={tech} className="tag">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '1rem',
+                    paddingTop: '0.6rem',
+                  }}
+                >
+                  <Link
+                    to={`/projects/${flagship.slug}`}
+                    className="btn btn--primary"
+                  >
+                    <span>Inspect Case Study</span>
+                    <ArrowUpRight size={15} />
+                  </Link>
+                  <Link to="/achievements" className="btn btn--ghost">
+                    <span>Research Publication</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+        </div>
+      </section>
+
+      <hr className="section-divider" />
+
+      {/* Core Engineering Focus */}
+      <section className="page-section">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">Engineering Focus</span>
+                <h2 className="serif-heading section-head__title">
+                  How I Design &amp; Build Software
+                </h2>
+              </div>
+              <Link to="/skills" className="btn btn--ghost">
+                <span>View Technical Stack</span>
+                <ArrowUpRight size={15} />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="pillars-grid">
+            {HOME_PILLARS.map((pillar, index) => {
+              const Icon = PILLAR_ICONS[index % PILLAR_ICONS.length];
+              return (
+                <Reveal key={pillar.index} delay={index * 0.07}>
+                  <article
+                    className="editorial-card editorial-card--interactive"
+                    style={{ height: '100%' }}
+                  >
+                    <div className="pillar-card__index">
+                      <span>{pillar.index}</span>
+                      <Icon
+                        size={18}
+                        strokeWidth={1.65}
+                        style={{ color: 'var(--lavender)' }}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="serif-heading pillar-card__title">
+                      {pillar.title}
+                    </h3>
+                    <p className="body-copy">{pillar.description}</p>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
       <hr className="section-divider" />
 
-      {/* Editorial Navigation Band */}
+      {/* Closing Callout */}
       <section className="page-section page-section--tight">
         <div className="container">
           <Reveal>
@@ -237,54 +338,56 @@ export function HomePage() {
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.72rem',
+                    fontWeight: 600,
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
-                    color: '#4e6b44',
+                    color: '#5b21b6',
                     marginBottom: '0.55rem',
                   }}
                 >
-                  Open to Internships &amp; Software Opportunities
+                  Open to Internships &amp; Software Developer Roles
                 </p>
                 <h2
                   className="serif-heading"
                   style={{ fontSize: 'var(--text-2xl)', marginBottom: '0.6rem' }}
                 >
-                  Ready to explore the rest of the board?
+                  Looking for a dedicated software developer?
                 </h2>
                 <p className="body-copy">
-                  Open The Royal Board on the right edge at any time to move
-                  across Education, Skills, Experience, Personal Qualities,
-                  Achievements, and Contact.
+                  Explore my projects, technical stack, development experience,
+                  and academic achievements—or get in touch directly regarding
+                  software engineering opportunities.
                 </p>
               </div>
 
               <div style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap' }}>
+                <Link
+                  to="/contact"
+                  className="btn"
+                  style={{
+                    background: '#14111d',
+                    color: 'var(--ivory)',
+                    border: '1px solid #14111d',
+                  }}
+                >
+                  <span>Contact Me</span>
+                  <ArrowRight size={15} />
+                </Link>
                 <button
                   type="button"
                   onClick={openBoard}
                   className="btn"
                   style={{
-                    background: 'var(--charcoal)',
-                    color: 'var(--ivory)',
-                    border: '1px solid var(--charcoal)',
+                    background: 'transparent',
+                    color: '#14111d',
+                    border: '1px solid rgba(20, 17, 29, 0.35)',
                   }}
                 >
                   <span className="chess-glyph" aria-hidden="true">
                     ♕&#xFE0E;
                   </span>
-                  <span>Open Royal Board</span>
+                  <span>Royal Board</span>
                 </button>
-                <Link
-                  to="/contact"
-                  className="btn"
-                  style={{
-                    background: 'transparent',
-                    color: 'var(--charcoal)',
-                    border: '1px solid rgba(23, 24, 23, 0.35)',
-                  }}
-                >
-                  <span>Get in Touch</span>
-                </Link>
               </div>
             </div>
           </Reveal>

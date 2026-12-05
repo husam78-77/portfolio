@@ -1,0 +1,54 @@
+/**
+ * tokens.css
+ * Scoped design tokens for KINETIC BREACH Interactive Mini Demo.
+ * All custom properties live on `.kb-demo` so they never collide with
+ * a host portfolio website's global CSS.
+ */
+
+.kb-demo {
+  --kb-bg: #07070d;
+  --kb-surface: #0e0e18;
+  --kb-surface-elevated: #141423;
+  --kb-surface-hover: #1b1b2e;
+  --kb-terminal-bg: #09090f;
+
+  --kb-border: rgba(148, 163, 184, 0.14);
+  --kb-border-accent: rgba(168, 85, 247, 0.42);
+  --kb-border-cyan: rgba(34, 211, 238, 0.42);
+
+  --kb-purple: #a855f7;
+  --kb-purple-strong: #9333ea;
+  --kb-purple-soft: rgba(168, 85, 247, 0.14);
+  --kb-cyan: #22d3ee;
+  --kb-cyan-soft: rgba(34, 211, 238, 0.12);
+  --kb-emerald: #10b981;
+  --kb-emerald-soft: rgba(16, 185, 129, 0.14);
+  --kb-amber: #f59e0b;
+  --kb-rose: #f43f5e;
+
+  --kb-text: #f1f5f9;
+  --kb-text-secondary: #cbd5e1;
+  --kb-text-muted: #94a3b8;
+  --kb-text-dim: #64748b;
+
+  --kb-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --kb-font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --kb-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --kb-radius-sm: 6px;
+  --kb-radius-md: 10px;
+  --kb-radius-lg: 14px;
+
+  box-sizing: border-box;
+  font-family: var(--kb-font-sans);
+  color: var(--kb-text);
+  background: var(--kb-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.kb-demo *,
+.kb-demo *::before,
+.kb-demo *::after {
+  box-sizing: border-box;
+}

@@ -1,5 +1,6 @@
-export interface BoardSquare {
+export interface ActiveBoardSquare {
   id: string;
+  isEmpty?: false;
   label: string;
   sublabel: string;
   path: string;
@@ -10,16 +11,24 @@ export interface BoardSquare {
   isCenter?: boolean;
 }
 
+export interface EmptyBoardSquare {
+  id: string;
+  isEmpty: true;
+  tone: 'dark' | 'light';
+}
+
+export type BoardSquare = ActiveBoardSquare | EmptyBoardSquare;
+
 /**
- * The Royal Board — 3×3 Chessboard Navigation
- * Ordered row by row (ranks 5, 4, 3; files d, e, f).
- * Center square (e4) is the Queen (♕), representing Home.
+ * The Royal Board — 3×3 Chessboard Navigation (Royal Purple Edition)
+ * Preserves original positions of all remaining 7 pages.
+ * Former Education (e5) and Qualities (d3) squares remain intentionally empty.
  */
 export const ROYAL_BOARD_SQUARES: BoardSquare[] = [
   {
     id: 'about',
     label: 'About',
-    sublabel: 'Identity',
+    sublabel: 'Profile',
     path: '/about',
     glyph: '♔\uFE0E',
     pieceName: 'King',
@@ -27,19 +36,14 @@ export const ROYAL_BOARD_SQUARES: BoardSquare[] = [
     tone: 'dark',
   },
   {
-    id: 'education',
-    label: 'Education',
-    sublabel: 'Scholarship',
-    path: '/education',
-    glyph: '♝\uFE0E',
-    pieceName: 'Bishop',
-    coordinate: 'e5',
+    id: 'empty-e5',
+    isEmpty: true,
     tone: 'light',
   },
   {
     id: 'projects',
     label: 'Projects',
-    sublabel: 'Architecture',
+    sublabel: 'Engineering',
     path: '/projects',
     glyph: '♖\uFE0E',
     pieceName: 'Rook',
@@ -49,7 +53,7 @@ export const ROYAL_BOARD_SQUARES: BoardSquare[] = [
   {
     id: 'skills',
     label: 'Skills',
-    sublabel: 'Craft',
+    sublabel: 'Stack',
     path: '/skills',
     glyph: '♞\uFE0E',
     pieceName: 'Knight',
@@ -78,13 +82,8 @@ export const ROYAL_BOARD_SQUARES: BoardSquare[] = [
     tone: 'light',
   },
   {
-    id: 'qualities',
-    label: 'Qualities',
-    sublabel: 'Character',
-    path: '/qualities',
-    glyph: '♙\uFE0E',
-    pieceName: 'Pawn',
-    coordinate: 'd3',
+    id: 'empty-d3',
+    isEmpty: true,
     tone: 'dark',
   },
   {
@@ -100,7 +99,7 @@ export const ROYAL_BOARD_SQUARES: BoardSquare[] = [
   {
     id: 'contact',
     label: 'Contact',
-    sublabel: 'Dialogue',
+    sublabel: 'Connect',
     path: '/contact',
     glyph: '♗\uFE0E',
     pieceName: 'Bishop',
@@ -109,15 +108,19 @@ export const ROYAL_BOARD_SQUARES: BoardSquare[] = [
   },
 ];
 
+export const NAVIGABLE_SQUARES: ActiveBoardSquare[] = ROYAL_BOARD_SQUARES.filter(
+  (square): square is ActiveBoardSquare => !square.isEmpty
+);
+
 export const BOARD_RANKS = ['5', '4', '3'];
 export const BOARD_FILES = ['d', 'e', 'f'];
 
-export function getSquareForPath(pathname: string): BoardSquare {
+export function getSquareForPath(pathname: string): ActiveBoardSquare {
   if (pathname.startsWith('/projects')) {
-    return ROYAL_BOARD_SQUARES.find((s) => s.id === 'projects')!;
+    return NAVIGABLE_SQUARES.find((s) => s.id === 'projects')!;
   }
   return (
-    ROYAL_BOARD_SQUARES.find((s) => s.path === pathname) ??
-    ROYAL_BOARD_SQUARES.find((s) => s.id === 'home')!
+    NAVIGABLE_SQUARES.find((s) => s.path === pathname) ??
+    NAVIGABLE_SQUARES.find((s) => s.id === 'home')!
   );
 }

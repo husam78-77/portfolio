@@ -1,5 +1,5 @@
 /* ==========================================================================
-   The Royal Board — Dimensional 3×3 Chessboard Navigation (V2)
+   The Royal Board — Dimensional 3×3 Chessboard Navigation (Royal Purple Edition)
    ========================================================================== */
 
 /* Floating Side Trigger with Subtle Dimensional Bevel */
@@ -16,16 +16,16 @@
   padding: 0.9rem 0.68rem;
   background: linear-gradient(
     180deg,
-    rgba(30, 32, 30, 0.94),
-    rgba(19, 20, 19, 0.96)
+    rgba(28, 24, 40, 0.94),
+    rgba(14, 13, 20, 0.96)
   );
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(234, 230, 218, 0.16);
+  border: 1px solid rgba(196, 181, 253, 0.22);
   border-radius: var(--radius-sm);
   box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.58),
-    inset 0 1px 0 rgba(234, 230, 218, 0.14),
+    0 20px 48px rgba(4, 3, 8, 0.62),
+    inset 0 1px 0 rgba(243, 239, 230, 0.14),
     inset 0 -1px 0 rgba(0, 0, 0, 0.5);
   color: var(--ivory);
   transition: border-color var(--transition-base),
@@ -34,11 +34,11 @@
 }
 
 .royal-side-trigger:hover {
-  border-color: var(--sage-border);
+  border-color: var(--lavender);
   box-shadow:
-    0 24px 56px rgba(0, 0, 0, 0.68),
-    0 0 22px rgba(166, 196, 154, 0.14),
-    inset 0 1px 0 rgba(166, 196, 154, 0.35);
+    0 24px 56px rgba(4, 3, 8, 0.72),
+    0 0 26px rgba(124, 58, 237, 0.28),
+    inset 0 1px 0 rgba(196, 181, 253, 0.38);
 }
 
 .royal-side-trigger__queen {
@@ -52,9 +52,9 @@
 }
 
 .royal-side-trigger:hover .royal-side-trigger__queen {
-  color: var(--sage);
+  color: var(--lavender);
   transform: translateY(-2px);
-  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 6px 10px rgba(124, 58, 237, 0.55));
 }
 
 .royal-side-trigger__grid {
@@ -76,7 +76,11 @@
 }
 
 .royal-side-trigger__dot--center {
-  background: var(--sage);
+  background: var(--purple-lilac);
+}
+
+.royal-side-trigger__dot--empty {
+  background: rgba(133, 127, 146, 0.25);
 }
 
 .royal-side-trigger__label {
@@ -119,8 +123,8 @@
   background:
     radial-gradient(
       62% 56% at 50% 45%,
-      rgba(166, 196, 154, 0.08) 0%,
-      rgba(11, 12, 11, 0.88) 72%
+      rgba(124, 58, 237, 0.16) 0%,
+      rgba(8, 7, 12, 0.9) 72%
     );
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -149,14 +153,15 @@
   font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: var(--lavender);
   margin-bottom: 0.25rem;
 }
 
 .royal-dialog__title {
   font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 3vw, 2rem);
-  font-weight: 500;
+  font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+  font-weight: 700;
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
   color: var(--ivory);
   line-height: 1.1;
 }
@@ -169,10 +174,10 @@
   padding: 0.65rem 1rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xs);
-  background: linear-gradient(180deg, #222522, #181a18);
+  background: linear-gradient(180deg, #211d2d, #14121b);
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(234, 230, 218, 0.1);
+    inset 0 1px 0 rgba(243, 239, 230, 0.1);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.12em;
@@ -183,8 +188,8 @@
 }
 
 .royal-close-btn:hover {
-  border-color: var(--sage);
-  color: var(--sage);
+  border-color: var(--lavender);
+  color: var(--lavender);
   transform: translateY(-1px);
 }
 
@@ -192,14 +197,14 @@
 .royal-board-frame {
   position: relative;
   padding: clamp(0.95rem, 2.3vw, 1.45rem);
-  background: linear-gradient(160deg, #1d1f1d 0%, #111211 65%, #0d0e0d 100%);
-  border: 1px solid rgba(234, 230, 218, 0.22);
+  background: linear-gradient(160deg, #1c1828 0%, #100e16 65%, #0a090e 100%);
+  border: 1px solid rgba(196, 181, 253, 0.24);
   border-radius: var(--radius-md);
   box-shadow:
-    0 46px 112px rgba(0, 0, 0, 0.78),
-    0 14px 34px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(166, 196, 154, 0.09),
-    inset 0 1px 0 rgba(234, 230, 218, 0.16),
+    0 46px 112px rgba(4, 3, 8, 0.82),
+    0 14px 34px rgba(4, 3, 8, 0.6),
+    0 0 40px rgba(124, 58, 237, 0.14),
+    inset 0 1px 0 rgba(243, 239, 230, 0.16),
     inset 0 -2px 6px rgba(0, 0, 0, 0.68);
 }
 
@@ -207,7 +212,7 @@
   content: '';
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(166, 196, 154, 0.2);
+  border: 1px solid rgba(167, 139, 250, 0.22);
   border-radius: calc(var(--radius-md) - 4px);
   pointer-events: none;
 }
@@ -249,13 +254,13 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
   aspect-ratio: 1 / 1;
-  border: 1.5px solid rgba(234, 230, 218, 0.28);
+  border: 1.5px solid rgba(196, 181, 253, 0.28);
   border-radius: 2px;
   overflow: hidden;
   background: var(--charcoal-deep);
   box-shadow:
-    inset 0 10px 24px rgba(0, 0, 0, 0.5),
-    0 2px 0 rgba(234, 230, 218, 0.08);
+    inset 0 10px 24px rgba(0, 0, 0, 0.55),
+    0 2px 0 rgba(243, 239, 230, 0.08);
 }
 
 /* Individual Dimensional Chessboard Square */
@@ -275,41 +280,48 @@
     transform 240ms var(--ease-editorial);
 }
 
+/* Completely Empty Squares (Education & Qualities positions) */
+.royal-square--empty {
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Subtle top specular bevel + bottom recessed edge per square */
 .royal-square--dark {
-  background: linear-gradient(165deg, #1b1d1b 0%, #161716 55%, #121312 100%);
+  background: linear-gradient(165deg, #1b1826 0%, #14121c 55%, #0f0d15 100%);
   color: var(--ivory);
   box-shadow:
-    inset 0 1px 0 rgba(234, 230, 218, 0.08),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 rgba(243, 239, 230, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.58);
 }
 
 .royal-square--light {
-  background: linear-gradient(165deg, #f0ece1 0%, #eae6da 55%, #e1dcd0 100%);
-  color: var(--charcoal);
+  background: linear-gradient(165deg, #f7f4ec 0%, #f1ede4 55%, #e7e1d6 100%);
+  color: #161221;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    inset 0 -1px 0 rgba(23, 24, 23, 0.14);
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(22, 18, 33, 0.14);
 }
 
 /* Center Sovereign Queen Square */
 .royal-square--center {
   background: radial-gradient(
     circle at 50% 42%,
-    #252a25 0%,
-    #191c19 62%,
-    #131513 100%
+    #2b2242 0%,
+    #1a1529 62%,
+    #120f1c 100%
   );
   box-shadow:
-    inset 0 0 0 1.5px var(--sage-border),
-    inset 0 10px 26px rgba(166, 196, 154, 0.08);
+    inset 0 0 0 1.5px rgba(167, 139, 250, 0.44),
+    inset 0 10px 26px rgba(124, 58, 237, 0.16);
 }
 
 .royal-square--center::after {
   content: '';
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(166, 196, 154, 0.26);
+  border: 1px solid rgba(196, 181, 253, 0.28);
   pointer-events: none;
 }
 
@@ -317,25 +329,25 @@
 .royal-square--active.royal-square--dark {
   background: radial-gradient(
     circle at 50% 45%,
-    rgba(166, 196, 154, 0.16) 0%,
-    #1a1e1a 68%,
-    #141614 100%
+    rgba(139, 92, 246, 0.26) 0%,
+    #1d172e 68%,
+    #13101e 100%
   );
   box-shadow:
-    inset 0 0 0 2px var(--sage),
-    inset 0 0 24px rgba(166, 196, 154, 0.14);
+    inset 0 0 0 2px var(--lavender),
+    inset 0 0 26px rgba(124, 58, 237, 0.22);
 }
 
 .royal-square--active.royal-square--light {
   background: radial-gradient(
     circle at 50% 45%,
-    #f6f4ec 0%,
-    #e2e8db 76%,
-    #d7e0cf 100%
+    #faf8ff 0%,
+    #e9e1fa 76%,
+    #ddd2f6 100%
   );
   box-shadow:
-    inset 0 0 0 2.5px #4e6b44,
-    inset 0 0 20px rgba(78, 107, 68, 0.14);
+    inset 0 0 0 2.5px #6d28d9,
+    inset 0 0 22px rgba(109, 40, 217, 0.15);
 }
 
 .royal-square--active::before {
@@ -345,27 +357,27 @@
   left: 18%;
   right: 18%;
   height: 2.5px;
-  background: var(--sage);
+  background: var(--lavender);
 }
 
 .royal-square--active.royal-square--light::before {
-  background: #4e6b44;
+  background: #6d28d9;
 }
 
-/* Tactile Hover Depth */
-.royal-square--dark:hover {
-  background: linear-gradient(165deg, #252a25 0%, #1d211d 100%);
+/* Tactile Hover Depth — strictly excluded from .royal-square--empty */
+.royal-square--dark:not(.royal-square--empty):hover {
+  background: linear-gradient(165deg, #27203b 0%, #1c172b 100%);
   box-shadow:
-    inset 0 0 0 1.5px var(--sage),
-    inset 0 12px 24px rgba(166, 196, 154, 0.08);
+    inset 0 0 0 1.5px var(--lavender),
+    inset 0 12px 24px rgba(124, 58, 237, 0.16);
   z-index: 2;
 }
 
-.royal-square--light:hover {
-  background: linear-gradient(165deg, #f8f6ef 0%, #ede9dd 100%);
+.royal-square--light:not(.royal-square--empty):hover {
+  background: linear-gradient(165deg, #fbf9f4 0%, #f0e9fa 100%);
   box-shadow:
-    inset 0 0 0 2px #58754e,
-    inset 0 -8px 20px rgba(23, 24, 23, 0.06);
+    inset 0 0 0 2px #7c3aed,
+    inset 0 -8px 20px rgba(91, 33, 182, 0.08);
   z-index: 2;
 }
 
@@ -380,7 +392,7 @@
   transition: opacity var(--transition-fast);
 }
 
-.royal-square:hover .royal-square__coord {
+.royal-square:not(.royal-square--empty):hover .royal-square__coord {
   opacity: 0.92;
 }
 
@@ -395,11 +407,11 @@
   font-size: 0.52rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: var(--lavender);
 }
 
 .royal-square--light .royal-square__active-badge {
-  color: #3f5c36;
+  color: #5b21b6;
 }
 
 .royal-square__active-dot {
@@ -426,31 +438,33 @@
 .royal-square--center .royal-square__glyph {
   font-size: clamp(2.35rem, 5vw, 3.35rem);
   color: var(--ivory);
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 4px 12px rgba(124, 58, 237, 0.45));
 }
 
-.royal-square--dark:hover .royal-square__glyph {
+.royal-square--dark:not(.royal-square--empty):hover .royal-square__glyph {
   transform: translateY(-7px) scale(1.1);
-  color: var(--sage);
-  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.6))
-    drop-shadow(0 0 12px rgba(166, 196, 154, 0.25));
+  color: var(--lavender);
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.62))
+    drop-shadow(0 0 14px rgba(139, 92, 246, 0.42));
 }
 
-.royal-square--light:hover .royal-square__glyph {
+.royal-square--light:not(.royal-square--empty):hover .royal-square__glyph {
   transform: translateY(-7px) scale(1.1);
-  filter: drop-shadow(0 10px 8px rgba(23, 24, 23, 0.3));
+  color: #4c1d95;
+  filter: drop-shadow(0 10px 8px rgba(76, 29, 149, 0.3));
 }
 
 .royal-square__label {
   font-family: var(--font-serif);
-  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: clamp(0.92rem, 1.7vw, 1.14rem);
+  font-weight: 700;
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  letter-spacing: 0.01em;
   line-height: 1.1;
   transition: transform 240ms var(--ease-editorial);
 }
 
-.royal-square:hover .royal-square__label {
+.royal-square:not(.royal-square--empty):hover .royal-square__label {
   transform: translateY(-1px);
 }
 
@@ -463,7 +477,7 @@
 }
 
 .royal-square--center .royal-square__sub {
-  color: var(--sage);
+  color: var(--lavender);
   opacity: 0.95;
 }
 
@@ -487,6 +501,14 @@
 }
 
 @media (max-width: 480px) {
+  .royal-square {
+    padding: 0.4rem 0.25rem;
+    gap: 0.3rem;
+  }
+  .royal-square__label {
+    font-size: 0.78rem;
+    letter-spacing: 0;
+  }
   .royal-square__sub,
   .royal-square__active-text {
     display: none;
@@ -504,8 +526,8 @@
   .royal-square {
     transition: none;
   }
-  .royal-square--dark:hover .royal-square__glyph,
-  .royal-square--light:hover .royal-square__glyph {
+  .royal-square--dark:not(.royal-square--empty):hover .royal-square__glyph,
+  .royal-square--light:not(.royal-square--empty):hover .royal-square__glyph {
     transform: none;
   }
 }
